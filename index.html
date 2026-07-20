@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1F26">
-<title>Zanzibar, 16 to 29 August</title>
+<title>Sansibar, 16. bis 29. August</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Karla:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0B1F26;
-    --cream:#F5EFE2;
-    --muted:#B9C7C6;
-    --orange:#F2803C;
-    --lagoon:#33C2C2;
-    --coral:#E4788C;
+    --cream:#F7F2E8;
+    --muted:#D5E0DE;
+    --orange:#FF9A55;
+    --lagoon:#3DD0D0;
+    --coral:#E88A9B;
     --sky-top:#0B1F26;
     --sky-bottom:#122E37;
   }
@@ -23,7 +23,7 @@
   html{scroll-snap-type:y mandatory; scroll-behavior:smooth;}
   body{
     margin:0; background:var(--ink); color:var(--cream);
-    font-family:'Karla', sans-serif; -webkit-font-smoothing:antialiased;
+    font-family:'Karla', sans-serif; font-size:1.05rem; -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
   h1,h2{font-family:'Fraunces', serif; font-weight:600; margin:0;}
@@ -40,9 +40,9 @@
 
   .daybadge{position:fixed; top:calc(14px + env(safe-area-inset-top)); left:calc(14px + env(safe-area-inset-left));
     z-index:45; display:flex; align-items:center; gap:7px;
-    font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.07em; text-transform:uppercase;
-    background:rgba(6,16,20,0.6); backdrop-filter:blur(8px); border:1px solid rgba(245,239,226,0.2);
-    color:var(--cream); padding:7px 13px 7px 10px; border-radius:999px;
+    font-family:'Space Mono', monospace; font-size:0.8rem; letter-spacing:0.07em; text-transform:uppercase;
+    background:rgba(6,16,20,0.72); backdrop-filter:blur(8px); border:1px solid rgba(245,239,226,0.28);
+    color:var(--cream); padding:8px 14px 8px 11px; border-radius:999px;
     opacity:0; transform:translateY(-6px); transition:opacity 0.35s ease, transform 0.35s ease;}
   .daybadge.visible{opacity:1; transform:translateY(0);}
   .daybadge .dot-accent{width:7px; height:7px; border-radius:50%; background:var(--badge-accent, var(--cream)); flex:none;}
@@ -72,8 +72,8 @@
   .screen[data-phase="kizimkazi"]{--accent:var(--coral);}
   .screen:not([data-phase]){--accent:var(--muted);}
 
-  .scrim{position:absolute; top:0; left:0; right:0; height:64%; z-index:1; pointer-events:none;
-    background:linear-gradient(to bottom, rgba(4,10,13,0.6), rgba(4,10,13,0));}
+  .scrim{position:absolute; top:0; left:0; right:0; height:78%; z-index:1; pointer-events:none;
+    background:linear-gradient(to bottom, rgba(4,10,13,0.82) 0%, rgba(4,10,13,0.55) 55%, rgba(4,10,13,0));}
 
   .scene{position:absolute; left:0; right:0; bottom:0; height:40vh; z-index:0;
     opacity:0; transform:translateY(18px) scale(1.03);
@@ -81,50 +81,109 @@
   .screen.in-view .scene{opacity:1; transform:translateY(0) scale(1);}
   .scene-svg{width:100%; height:100%; display:block;}
 
-  .content{position:relative; z-index:2; max-width:480px;}
-  .tag{font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);}
-  .eyebrow{font-family:'Space Mono', monospace; font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent);}
-  h2.title{font-size:clamp(2.1rem, 9vw, 2.9rem); line-height:1.02; margin-top:8px; letter-spacing:-0.01em;}
-  .hero h1{font-size:clamp(3.4rem, 19vw, 5.2rem); line-height:0.94; letter-spacing:-0.02em; margin-top:10px;
-    background:linear-gradient(120deg, var(--cream) 45%, var(--lagoon));
+  .content{position:relative; z-index:2; max-width:520px;}
+  .tag{font-family:'Space Mono', monospace; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--accent); text-shadow:0 1px 10px rgba(4,10,13,0.55);}
+  .eyebrow{font-family:'Space Mono', monospace; font-size:0.85rem; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--accent); text-shadow:0 1px 10px rgba(4,10,13,0.55);}
+  h2.title{font-size:clamp(2.35rem, 9.5vw, 3.15rem); line-height:1.05; margin-top:8px; letter-spacing:-0.01em;
+    color:#FFF8EE; text-shadow:0 2px 18px rgba(4,10,13,0.45);}
+  .hero h1{font-size:clamp(3.6rem, 19vw, 5.5rem); line-height:0.94; letter-spacing:-0.02em; margin-top:10px;
+    background:linear-gradient(120deg, #FFF8EE 40%, #7EEAEA);
     -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .subline{font-family:'Fraunces', serif; font-style:italic; font-weight:500; font-size:1.05rem; opacity:0.92; margin-top:10px;}
-  .body-text{margin-top:14px; font-size:0.98rem; line-height:1.55; opacity:0.92; max-width:38ch;}
-  .tagline{font-family:'Fraunces', serif; font-style:italic; font-weight:500; color:var(--muted); font-size:1rem; margin-top:8px;}
+  .subline{font-family:'Fraunces', serif; font-style:italic; font-weight:500; font-size:1.18rem; margin-top:12px;
+    color:#FFF8EE; text-shadow:0 1px 12px rgba(4,10,13,0.4);}
+  .body-text{margin-top:14px; font-size:1.08rem; line-height:1.6; max-width:40ch;
+    color:#FFF8EE; text-shadow:0 1px 12px rgba(4,10,13,0.4);}
+  .tagline{font-family:'Fraunces', serif; font-style:italic; font-weight:500; color:#E8F0EE; font-size:1.12rem; margin-top:10px;
+    text-shadow:0 1px 12px rgba(4,10,13,0.4);}
 
-  .switch-text{margin-top:14px; font-size:0.98rem; line-height:1.55; max-width:38ch; min-height:4.8em;
-    transition:opacity 0.2s ease, transform 0.7s ease;}
-  .day-switcher{display:flex; gap:10px; margin-top:6px; flex-wrap:wrap;}
-  .switch-btn{display:flex; align-items:center; gap:8px; padding:9px 16px 9px 12px; border-radius:999px;
-    background:rgba(245,239,226,0.08); border:1px solid rgba(245,239,226,0.28); color:var(--cream);
-    font-family:'Karla', sans-serif; font-weight:700; font-size:0.86rem; cursor:pointer;
-    transition:background 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;}
-  .switch-btn svg{width:19px; height:19px; flex:none;}
+  .teaser{margin-top:14px; font-size:1.08rem; line-height:1.6; max-width:40ch;
+    color:#FFF8EE; text-shadow:0 1px 14px rgba(4,10,13,0.5);}
+  .screen[data-phase="stonetown"]{--btn-grad:linear-gradient(145deg, #FFC48A 0%, #F2803C 48%, #E85A18 100%);}
+  .screen[data-phase="jaz"]{--btn-grad:linear-gradient(145deg, #8FF0F0 0%, #33C2C2 48%, #14A8A8 100%);}
+  .screen[data-phase="kizimkazi"]{--btn-grad:linear-gradient(145deg, #F7B4C2 0%, #E4788C 48%, #D24E6A 100%);}
+  .day-switcher{
+    display:flex; align-items:center; justify-content:center; gap:clamp(22px, 7vw, 44px);
+    margin-top:22px; position:relative; z-index:4;}
+  .switch-btn{display:flex; align-items:center; gap:8px;
+    padding:12px 18px 12px 14px; border-radius:999px; border:none;
+    background:var(--btn-grad, linear-gradient(145deg, #FFC48A, #F2803C));
+    color:var(--ink); font-family:'Karla', sans-serif; font-weight:700; font-size:0.95rem;
+    cursor:pointer; box-shadow:0 6px 22px rgba(0,0,0,0.28), 0 0 0 1px rgba(255,255,255,0.18) inset;
+    transition:transform 0.15s, filter 0.2s, box-shadow 0.2s;}
+  .switch-btn svg{width:20px; height:20px; flex:none;}
   .switch-btn:active{transform:scale(0.95);}
-  .switch-btn.active{background:var(--accent); border-color:var(--accent); color:var(--ink);}
+  .switch-btn:hover{filter:brightness(1.06);}
+  .switch-right{flex-direction:row-reverse;}
+  .path-hint{display:block; margin-top:18px; font-family:'Space Mono', monospace; font-size:0.76rem;
+    letter-spacing:0.06em; text-transform:uppercase; color:#FFF8EE; opacity:0.92;
+    text-shadow:0 1px 12px rgba(4,10,13,0.5);}
 
-  .pick-tag{display:inline-block; font-family:'Space Mono', monospace; font-size:0.62rem; letter-spacing:0.1em;
-    text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:5px; padding:2px 7px; margin-top:10px;}
+  .screen.has-track{padding:0; display:block;}
+  .day-track{display:flex; width:300%; min-height:100vh; min-height:100svh;
+    transform:translateX(-33.333333%);
+    transition:transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); will-change:transform;}
+  .screen.track-left .day-track{transform:translateX(0);}
+  .screen.track-right .day-track{transform:translateX(-66.666667%);}
+  .day-panel{width:33.333333%; flex:none; position:relative;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:110px 26px 42vh; overflow:hidden;}
+  .day-panel-center .content{max-width:520px; margin:0 auto;}
+  .panel-back{display:inline-flex; align-items:center; gap:6px; margin-bottom:10px;
+    background:none; border:none; color:#FFF8EE; opacity:0.9; cursor:pointer; padding:0;
+    font-family:'Space Mono', monospace; font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase;}
+  .panel-back svg{width:15px; height:15px; transform:rotate(90deg);}
+  .panel-back:hover{opacity:1;}
+  .lens-detail{margin-top:14px; font-size:1.12rem; line-height:1.6; max-width:40ch;
+    color:#FFF8EE; text-shadow:0 1px 12px rgba(4,10,13,0.45);}
+  .scene-use{transition:opacity 0.35s ease;}
+  .scene.is-swapping .scene-use{opacity:0;}
+
+  .pick-tag{display:inline-block; font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:5px; padding:3px 8px; margin-top:10px;}
 
   .split-row{display:flex; gap:10px; margin-top:14px;}
-  .split-col{position:relative; flex:1; cursor:pointer; background:rgba(245,239,226,0.06);
-    border:1px solid rgba(245,239,226,0.16); border-radius:14px; padding:13px 12px;
-    transition:background 0.25s, border-color 0.25s, transform 0.15s;}
+  .split-col{position:relative; flex:1; cursor:pointer; background:rgba(245,239,226,0.1);
+    border:1px solid rgba(245,239,226,0.28); border-radius:14px; padding:14px 13px;
+    transition:background 0.25s, border-color 0.25s, transform 0.15s, opacity 0.3s;}
   .split-col:active{transform:scale(0.97);}
-  .split-col.chosen{border-color:var(--accent); background:rgba(245,239,226,0.11);}
-  .split-col h3{font-family:'Fraunces', serif; font-weight:600; font-size:1.02rem; margin:0 0 5px;}
-  .split-col p{font-size:0.8rem; line-height:1.4; opacity:0.85; margin:0;}
-  .check-badge{position:absolute; top:9px; right:9px; width:20px; height:20px; border-radius:50%;
+  .split-col.chosen{border-color:var(--accent); background:rgba(245,239,226,0.16);}
+  .screen.is-picked .split-col:not(.chosen){opacity:0.58;}
+  .split-col h3{font-family:'Fraunces', serif; font-weight:600; font-size:1.12rem; margin:0 0 6px; color:var(--cream);}
+  .split-col p{font-size:0.92rem; line-height:1.45; margin:0; color:var(--cream); opacity:0.95;}
+  .check-badge{position:absolute; top:9px; right:9px; width:22px; height:22px; border-radius:50%;
     background:var(--accent); color:var(--ink); display:flex; align-items:center; justify-content:center;
     opacity:0; transform:scale(0.4); transition:opacity 0.25s, transform 0.25s;}
   .check-badge svg{width:12px; height:12px;}
   .split-col.chosen .check-badge{opacity:1; transform:scale(1);}
-  .tap-hint{display:block; margin-top:12px; font-family:'Space Mono', monospace; font-size:0.68rem;
-    letter-spacing:0.06em; text-transform:uppercase; color:var(--muted);}
+  .tap-hint{display:block; margin-top:12px; font-family:'Space Mono', monospace; font-size:0.76rem;
+    letter-spacing:0.06em; text-transform:uppercase; color:#FFF8EE; opacity:0.92;
+    text-shadow:0 1px 12px rgba(4,10,13,0.5);}
+
+  .choice-sheet{position:fixed; inset:0; z-index:80; pointer-events:none; visibility:hidden;}
+  .choice-sheet.open{pointer-events:auto; visibility:visible;}
+  .choice-sheet-backdrop{position:absolute; inset:0; background:rgba(4,10,13,0.55);
+    opacity:0; transition:opacity 0.35s ease;}
+  .choice-sheet.open .choice-sheet-backdrop{opacity:1;}
+  .choice-sheet-panel{position:absolute; left:0; right:0; bottom:0;
+    background:linear-gradient(to top, #0B1F26 70%, #122E37);
+    border-top:1px solid rgba(245,239,226,0.22);
+    padding:28px 26px calc(28px + env(safe-area-inset-bottom));
+    transform:translateY(110%); transition:transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width:520px; margin:0 auto; border-radius:22px 22px 0 0;}
+  .choice-sheet.open .choice-sheet-panel{transform:translateY(0);}
+  .choice-sheet-close{position:absolute; top:16px; right:18px; width:36px; height:36px;
+    border-radius:50%; border:1px solid rgba(245,239,226,0.25); background:rgba(245,239,226,0.08);
+    color:var(--cream); cursor:pointer; font-size:1.1rem; line-height:1;}
+  .choice-sheet .sheet-kicker{font-family:'Space Mono', monospace; font-size:0.76rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);}
+  .choice-sheet .sheet-title{margin-top:8px; font-size:clamp(2rem, 7.5vw, 2.6rem);}
+  .choice-sheet .sheet-body{margin-top:12px; font-size:1.08rem; line-height:1.6; max-width:40ch; color:var(--cream);}
 
   .next-cue{position:absolute; left:0; right:0; bottom:14px; z-index:3; display:flex; justify-content:center;
-    cursor:pointer; background:none; border:none; color:var(--cream); opacity:0.75;}
-  .next-cue svg{width:22px; height:22px; animation:bob 2s ease-in-out infinite;}
+    cursor:pointer; background:none; border:none; color:var(--cream); opacity:0.9;}
+  .next-cue svg{width:24px; height:24px; animation:bob 2s ease-in-out infinite;}
   @keyframes bob{0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);}}
 
   .reveal{opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease;}
@@ -133,14 +192,20 @@
   .reveal.d3{transition-delay:0.36s;}
   .screen.in-view .reveal{opacity:1; transform:translateY(0);}
 
-  .ticket-route{font-family:'Space Mono', monospace; font-weight:700; font-size:1.4rem; letter-spacing:0.02em;}
+  .ticket-route{font-family:'Space Mono', monospace; font-weight:700; font-size:1.55rem; letter-spacing:0.02em; color:var(--cream);}
 
-  footer.note{position:relative; z-index:2; max-width:420px; font-size:0.85rem; color:var(--muted); line-height:1.5; margin-top:22px;}
+  footer.note{position:relative; z-index:2; max-width:440px; font-size:0.98rem; color:#E8F0EE; line-height:1.55; margin-top:22px;
+    text-shadow:0 1px 12px rgba(4,10,13,0.45);}
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-snap-type:none; scroll-behavior:auto;}
-    .scene, .reveal, .next-cue svg, .dot, .to-top, .switch-btn, .split-col, .daybadge{transition:none; animation:none;}
+    .scene, .reveal, .next-cue svg, .dot, .to-top, .switch-btn, .split-col, .daybadge,
+    .day-track, .choice-sheet-backdrop, .choice-sheet-panel, .scene-use{transition:none; animation:none;}
     .screen .scene, .screen .reveal{opacity:1; transform:none;}
+    .screen.track-left .day-track{transform:translateX(0);}
+    .screen.track-right .day-track{transform:translateX(-66.666667%);}
+    .screen.has-track:not(.track-left):not(.track-right) .day-track{transform:translateX(-33.333333%);}
+    .choice-sheet.open .choice-sheet-panel{transform:translateY(0);}
   }
 </style>
 </head>
@@ -344,7 +409,7 @@
 <div class="sky" id="sky"></div>
 <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
-<div class="daybadge" id="dayBadge"><span class="dot-accent"></span><span class="badge-text">Zanzibar</span></div>
+<div class="daybadge" id="dayBadge"><span class="dot-accent"></span><span class="badge-text">Sansibar</span></div>
 
 <div class="dotnav">
   <button class="dot" data-phase="stonetown" data-target="stonetown-intro" aria-label="Stone Town"></button>
@@ -358,21 +423,21 @@
     <div class="scrim"></div>
     <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-dhow"/></svg></div>
     <div class="content">
-      <div class="eyebrow reveal">A summer trip</div>
-      <h1 class="reveal d1">Zanzibar</h1>
-      <p class="subline reveal d2">Thirteen days, four places, one long exhale.</p>
-      <p class="tag reveal d3" style="margin-top:14px;">16 to 29 August 2026</p>
+      <div class="eyebrow reveal">Eine Sommerreise</div>
+      <h1 class="reveal d1">Sansibar</h1>
+      <p class="subline reveal d2">Dreizehn Tage, vier Orte, ein langes Ausatmen.</p>
+      <p class="tag reveal d3" style="margin-top:14px;">16. bis 29. August 2026</p>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-badge="Departure">
+  <section class="screen" data-badge="Abflug">
     <div class="scrim"></div>
     <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-night"/></svg></div>
     <div class="content">
-      <div class="tag reveal">Sun 16 Aug, evening</div>
-      <h2 class="title reveal d1">Wheels up</h2>
-      <p class="body-text reveal d2">Frankfurt to Zanzibar, overnight. Try to sleep, you probably won't.</p>
+      <div class="tag reveal">So 16. Aug, abends</div>
+      <h2 class="title reveal d1">Abflug</h2>
+      <p class="body-text reveal d2">Frankfurt nach Sansibar, über Nacht. Versucht zu schlafen — wird wahrscheinlich nichts.</p>
       <div class="ticket-route reveal d3" style="margin-top:14px;">FRA <span class="mono">&rarr;</span> ZNZ</div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
@@ -383,52 +448,90 @@
     <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-stonetown"/></svg></div>
     <div class="content">
       <div class="eyebrow reveal">Stone Town</div>
-      <h2 class="title reveal d1">Land, wander, breathe</h2>
-      <p class="tagline reveal d2">17 to 19 August, easing into island time</p>
+      <h2 class="title reveal d1">Ankommen, schlendern, atmen</h2>
+      <p class="tagline reveal d2">17. bis 19. August, rein in die Inselzeit</p>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="stonetown" data-badge="Day 1 of 13">
+  <section class="screen has-track" data-phase="stonetown" data-badge="Tag 1 von 13" data-left-scene="scene-market" data-right-scene="scene-stonetown" data-default-scene="scene-market">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-market"/></svg></div>
-    <div class="content">
-      <div class="tag reveal">Mon 17 Aug &middot; Day 1 of 13</div>
-      <h2 class="title reveal d1">Spice streets and a slow start</h2>
-      <p class="switch-text reveal d2">No plan today except wandering the spice market and the coral stone alleys, whatever pace your jetlag sets.</p>
-      <div class="day-switcher reveal d3">
-        <button class="switch-btn active" data-text="No plan today except wandering the spice market and the coral stone alleys, whatever pace your jetlag sets."><svg><use href="#i-market"/></svg><span>Market</span></button>
-        <button class="switch-btn" data-text="Forodhani Gardens at dusk. Grilled seafood, Zanzibar pizza, sugarcane juice off the stalls."><svg><use href="#i-sun"/></svg><span>Sunset</span></button>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-market"/></svg></div>
+    <div class="day-track">
+      <div class="day-panel day-panel-left">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Markt</div>
+          <h2 class="title">Gewürzstraßen und ein langsamer Start</h2>
+          <p class="lens-detail">Heute kein Plan außer durch den Gewürzmarkt und die Korallensteingassen zu schlendern — im Tempo eures Jetlags.</p>
+        </div>
+      </div>
+      <div class="day-panel day-panel-center">
+        <div class="content">
+          <div class="tag reveal">Mo 17. Aug &middot; Tag 1 von 13</div>
+          <h2 class="title reveal d1">Gewürzstraßen und ein langsamer Start</h2>
+          <p class="teaser reveal d2">Zwei Wege in den ersten Tag. Wählt einen Pfad und schiebt euch hinein.</p>
+          <div class="day-switcher reveal d3">
+          <button class="switch-btn switch-left" type="button" data-go="left" data-scene="scene-market" aria-label="Markt"><svg><use href="#i-market"/></svg><span>Markt</span></button>
+          <button class="switch-btn switch-right" type="button" data-go="right" data-scene="scene-stonetown" aria-label="Sonnenuntergang"><svg><use href="#i-sun"/></svg><span>Sonnenuntergang</span></button>
+        </div>
+          <span class="path-hint reveal d3">← links oder rechts tippen →</span>
+        </div>
+      </div>
+      <div class="day-panel day-panel-right">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Sonnenuntergang</div>
+          <h2 class="title">Gewürzstraßen und ein langsamer Start</h2>
+          <p class="lens-detail">Forodhani Gardens in der Dämmerung. Gegrillter Fisch, Zanzibar Pizza, Zuckerrohrsaft von den Ständen.</p>
+        </div>
       </div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="stonetown" data-badge="Day 2 of 13">
+  <section class="screen" data-phase="stonetown" data-badge="Tag 2 von 13">
     <div class="scrim"></div>
     <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-safari"/></svg></div>
     <div class="content">
-      <div class="tag reveal">Tue 18 Aug &middot; Day 2 of 13</div>
-      <h2 class="title reveal d1">A day among the wild</h2>
-      <p class="switch-text reveal d2">A full day among elephants and open savanna. Saadani or Selous, depending on your operator, worth confirming which.</p>
-      <div class="day-switcher reveal d3">
-        <button class="switch-btn active" data-text="A full day among elephants and open savanna. Saadani or Selous, depending on your operator, worth confirming which."><svg><use href="#i-binoculars"/></svg><span>Safari</span></button>
-        <button class="switch-btn" data-text="A short flight over from Zanzibar in the morning, back in Stone Town by nightfall."><svg><use href="#i-plane"/></svg><span>Transfer</span></button>
-      </div>
+      <div class="tag reveal">Di 18. Aug &middot; Tag 2 von 13</div>
+      <h2 class="title reveal d1">Ein Tag in der Wildnis</h2>
+      <p class="body-text reveal d2">Ein ganzer Tag zwischen Elefanten und offener Savanne. Morgens kurz rüberfliegen, abends wieder zurück in Stone Town.</p>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="stonetown" data-badge="Day 3 of 13">
+  <section class="screen has-track" data-phase="stonetown" data-badge="Tag 3 von 13" data-left-scene="scene-island" data-right-scene="scene-reef" data-default-scene="scene-island">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-island"/></svg></div>
-    <div class="content">
-      <div class="tag reveal">Wed 19 Aug &middot; Day 3 of 13</div>
-      <h2 class="title reveal d1">Tortoises, and a slow morning</h2>
-      <p class="switch-text reveal d2">Twenty minutes by boat to Changuu. Some of the giant tortoises here are over a century old.</p>
-      <div class="day-switcher reveal d3">
-        <button class="switch-btn active" data-text="Twenty minutes by boat to Changuu. Some of the giant tortoises here are over a century old."><svg><use href="#i-tortoise"/></svg><span>Tortoises</span></button>
-        <button class="switch-btn" data-text="A bit of snorkeling right off the island, then back to Stone Town in time for lunch."><svg><use href="#i-mask"/></svg><span>Reef</span></button>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-island"/></svg></div>
+    <div class="day-track">
+      <div class="day-panel day-panel-left">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Schildkröten</div>
+          <h2 class="title">Schildkröten und ein ruhiger Morgen</h2>
+          <p class="lens-detail">Zwanzig Minuten mit dem Boot nach Changuu. Manche Riesenschildkröten hier sind über hundert Jahre alt.</p>
+        </div>
+      </div>
+      <div class="day-panel day-panel-center">
+        <div class="content">
+          <div class="tag reveal">Mi 19. Aug &middot; Tag 3 von 13</div>
+          <h2 class="title reveal d1">Schildkröten und ein ruhiger Morgen</h2>
+          <p class="teaser reveal d2">Inselmorgen — entscheidet, wie ihr ihn verbringt.</p>
+          <div class="day-switcher reveal d3">
+          <button class="switch-btn switch-left" type="button" data-go="left" data-scene="scene-island" aria-label="Schildkröten"><svg><use href="#i-tortoise"/></svg><span>Schildkröten</span></button>
+          <button class="switch-btn switch-right" type="button" data-go="right" data-scene="scene-reef" aria-label="Riff"><svg><use href="#i-mask"/></svg><span>Riff</span></button>
+        </div>
+          <span class="path-hint reveal d3">← links oder rechts tippen →</span>
+        </div>
+      </div>
+      <div class="day-panel day-panel-right">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Riff</div>
+          <h2 class="title">Schildkröten und ein ruhiger Morgen</h2>
+          <p class="lens-detail">Ein bisschen schnorcheln direkt vor der Insel, dann zurück nach Stone Town rechtzeitig zum Mittagessen.</p>
+        </div>
       </div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
@@ -438,100 +541,184 @@
     <div class="scrim"></div>
     <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-lagoon"/></svg></div>
     <div class="content">
-      <div class="eyebrow reveal">JAZ Resort, East Coast</div>
-      <h2 class="title reveal d1">Turquoise, at your own pace</h2>
-      <p class="tagline reveal d2">20 to 26 August, six nights all inclusive</p>
+      <div class="eyebrow reveal">JAZ Resort, Ostküste</div>
+      <h2 class="title reveal d1">Türkis, in eurem Tempo</h2>
+      <p class="tagline reveal d2">20. bis 26. August, sechs Nächte all inclusive</p>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="jaz" data-badge="Day 4 of 13">
+  <section class="screen has-track" data-phase="jaz" data-badge="Tag 4 von 13" data-left-scene="scene-road" data-right-scene="scene-lagoon" data-default-scene="scene-road">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-road"/></svg></div>
-    <div class="content">
-      <div class="tag reveal">Thu 20 Aug &middot; Day 4 of 13</div>
-      <h2 class="title reveal d1">Sink into the sand</h2>
-      <p class="switch-text reveal d2">Check out of Stone Town, drive to the east coast, check in.</p>
-      <div class="day-switcher reveal d3">
-        <button class="switch-btn active" data-text="Check out of Stone Town, drive to the east coast, check in."><svg><use href="#i-road"/></svg><span>Transfer</span></button>
-        <button class="switch-btn" data-text="Find your spot on the sand and let the all inclusive take over. Nothing else today."><svg><use href="#i-sun"/></svg><span>Beach</span></button>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-road"/></svg></div>
+    <div class="day-track">
+      <div class="day-panel day-panel-left">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Transfer</div>
+          <h2 class="title">Im Sand versinken</h2>
+          <p class="lens-detail">Auschecken in Stone Town, zur Ostküste fahren, einchecken.</p>
+        </div>
+      </div>
+      <div class="day-panel day-panel-center">
+        <div class="content">
+          <div class="tag reveal">Do 20. Aug &middot; Tag 4 von 13</div>
+          <h2 class="title reveal d1">Im Sand versinken</h2>
+          <p class="teaser reveal d2">Ankunft Ostküste — Transfer öffnen oder die erste Strandstunde.</p>
+          <div class="day-switcher reveal d3">
+          <button class="switch-btn switch-left" type="button" data-go="left" data-scene="scene-road" aria-label="Transfer"><svg><use href="#i-road"/></svg><span>Transfer</span></button>
+          <button class="switch-btn switch-right" type="button" data-go="right" data-scene="scene-lagoon" aria-label="Strand"><svg><use href="#i-sun"/></svg><span>Strand</span></button>
+        </div>
+          <span class="path-hint reveal d3">← links oder rechts tippen →</span>
+        </div>
+      </div>
+      <div class="day-panel day-panel-right">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Strand</div>
+          <h2 class="title">Im Sand versinken</h2>
+          <p class="lens-detail">Platz im Sand finden und das All Inclusive übernehmen lassen. Sonst nichts heute.</p>
+        </div>
       </div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="jaz" data-badge="Day 5 of 13">
+  <section class="screen has-track" data-phase="jaz" data-badge="Tag 5 von 13" data-left-scene="scene-lagoon" data-right-scene="scene-lagoon" data-default-scene="scene-lagoon">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-lagoon"/></svg></div>
-    <div class="content">
-      <div class="tag reveal">Fri 21 Aug &middot; Day 5 of 13</div>
-      <h2 class="title reveal d1">A whole day of nothing</h2>
-      <p class="switch-text reveal d2">First full day. Stay horizontal, right by the water.</p>
-      <div class="day-switcher reveal d3">
-        <button class="switch-btn active" data-text="First full day. Stay horizontal, right by the water."><svg><use href="#i-sun"/></svg><span>Beach</span></button>
-        <button class="switch-btn" data-text="Or by the pool, if the shade's better there. Either way, nothing's on the schedule."><svg><use href="#i-leaf"/></svg><span>Pool</span></button>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-lagoon"/></svg></div>
+    <div class="day-track">
+      <div class="day-panel day-panel-left">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Strand</div>
+          <h2 class="title">Ein ganzer Tag nichts</h2>
+          <p class="lens-detail">Erster ganzer Tag. Horizontal bleiben, direkt am Wasser.</p>
+        </div>
+      </div>
+      <div class="day-panel day-panel-center">
+        <div class="content">
+          <div class="tag reveal">Fr 21. Aug &middot; Tag 5 von 13</div>
+          <h2 class="title reveal d1">Ein ganzer Tag nichts</h2>
+          <p class="teaser reveal d2">Wo macht ihr nichts am liebsten?</p>
+          <div class="day-switcher reveal d3">
+          <button class="switch-btn switch-left" type="button" data-go="left" data-scene="scene-lagoon" aria-label="Strand"><svg><use href="#i-sun"/></svg><span>Strand</span></button>
+          <button class="switch-btn switch-right" type="button" data-go="right" data-scene="scene-lagoon" aria-label="Pool"><svg><use href="#i-leaf"/></svg><span>Pool</span></button>
+        </div>
+          <span class="path-hint reveal d3">← links oder rechts tippen →</span>
+        </div>
+      </div>
+      <div class="day-panel day-panel-right">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Pool</div>
+          <h2 class="title">Ein ganzer Tag nichts</h2>
+          <p class="lens-detail">Oder am Pool, wenn der Schatten dort besser ist. So oder so: nichts auf dem Plan.</p>
+        </div>
       </div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="jaz" data-badge="Day 6 of 13">
+  <section class="screen has-track" data-phase="jaz" data-badge="Tag 6 von 13" data-left-scene="scene-reef" data-right-scene="scene-dhow" data-default-scene="scene-reef">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-reef"/></svg></div>
-    <div class="content">
-      <div class="tag reveal">Sat 22 Aug &middot; Day 6 of 13</div>
-      <h2 class="title reveal d1">Mnemba, underwater</h2>
-      <p class="switch-text reveal d2">Some of the clearest water and best coral around the island.</p>
-      <div class="day-switcher reveal d3">
-        <button class="switch-btn active" data-text="Some of the clearest water and best coral around the island."><svg><use href="#i-mask"/></svg><span>Reef</span></button>
-        <button class="switch-btn" data-text="Half a day by boat out to Mnemba Atoll and back, usually leaving mid morning."><svg><use href="#i-boat"/></svg><span>Boat out</span></button>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-reef"/></svg></div>
+    <div class="day-track">
+      <div class="day-panel day-panel-left">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Riff</div>
+          <h2 class="title">Mnemba, unter Wasser</h2>
+          <p class="lens-detail">Eines der klarsten Wasser und besten Korallen rund um die Insel.</p>
+        </div>
+      </div>
+      <div class="day-panel day-panel-center">
+        <div class="content">
+          <div class="tag reveal">Sa 22. Aug &middot; Tag 6 von 13</div>
+          <h2 class="title reveal d1">Mnemba, unter Wasser</h2>
+          <p class="teaser reveal d2">Riff-Tag — Wasser öffnen oder die Bootstour hinaus.</p>
+          <div class="day-switcher reveal d3">
+          <button class="switch-btn switch-left" type="button" data-go="left" data-scene="scene-reef" aria-label="Riff"><svg><use href="#i-mask"/></svg><span>Riff</span></button>
+          <button class="switch-btn switch-right" type="button" data-go="right" data-scene="scene-dhow" aria-label="Rausboot"><svg><use href="#i-boat"/></svg><span>Rausboot</span></button>
+        </div>
+          <span class="path-hint reveal d3">← links oder rechts tippen →</span>
+        </div>
+      </div>
+      <div class="day-panel day-panel-right">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Rausboot</div>
+          <h2 class="title">Mnemba, unter Wasser</h2>
+          <p class="lens-detail">Einen halben Tag mit dem Boot zum Mnemba-Atoll und zurück, meist ab Vormittag.</p>
+        </div>
       </div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="jaz" data-badge="Day 7 of 13">
+  <section class="screen has-pick" data-phase="jaz" data-badge="Tag 7 von 13" data-pick-key="zanzibar-pick-day7" data-default-scene="scene-split-relax">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-split-relax"/></svg></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-split-relax"/></svg></div>
     <div class="content">
-      <div class="tag reveal">Sun 23 Aug &middot; Day 7 of 13</div>
-      <span class="pick-tag reveal d1">Pick one</span>
-      <h2 class="title reveal d1" style="margin-top:6px;">Spa afternoon, or Jozani Park</h2>
+      <div class="tag reveal">So 23. Aug &middot; Tag 7 von 13</div>
+      <span class="pick-tag reveal d1">Eins wählen</span>
+      <h2 class="title reveal d1" style="margin-top:6px;">Spa-Nachmittag oder Jozani Park</h2>
       <div class="split-row reveal d2">
-        <div class="split-col" data-choice="spa"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Spa</h3><p>A quiet one, right at the resort.</p></div>
-        <div class="split-col" data-choice="jozani"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Jozani</h3><p>Red colobus monkeys, an hour's guided forest walk.</p></div>
+        <div class="split-col" role="button" tabindex="0" data-choice="spa" data-title="Spa-Nachmittag" data-detail="Ein ruhiger, direkt im Resort. Nirgendwo hin müssen, nichts jagen." data-scene="scene-lagoon"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Spa</h3><p>Ein ruhiger, direkt im Resort.</p></div>
+        <div class="split-col" role="button" tabindex="0" data-choice="jozani" data-title="Jozani Park" data-detail="Rote Stummelaffen, eine Stunde geführter Waldspaziergang. Grün nach so viel Blau." data-scene="scene-island"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Jozani</h3><p>Rote Stummelaffen, eine Stunde geführter Waldspaziergang.</p></div>
       </div>
-      <span class="tap-hint reveal d3">Tap to mark your pick</span>
+      <span class="tap-hint reveal d3">Antippen, um eure Wahl zu markieren</span>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="jaz" data-badge="Day 8 of 13">
+  <section class="screen has-pick" data-phase="jaz" data-badge="Tag 8 von 13" data-pick-key="zanzibar-pick-day8" data-default-scene="scene-split-active">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-split-active"/></svg></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-split-active"/></svg></div>
     <div class="content">
-      <div class="tag reveal">Mon 24 Aug &middot; Day 8 of 13</div>
-      <span class="pick-tag reveal d1">Pick one</span>
-      <h2 class="title reveal d1" style="margin-top:6px;">Spice farm, or a kite lesson</h2>
+      <div class="tag reveal">Mo 24. Aug &middot; Tag 8 von 13</div>
+      <span class="pick-tag reveal d1">Eins wählen</span>
+      <h2 class="title reveal d1" style="margin-top:6px;">Gewürzfarm oder Kite-Kurs</h2>
       <div class="split-row reveal d2">
-        <div class="split-col" data-choice="spice"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Spice farm</h3><p>Tastings, plus the Kuza swimming cave nearby.</p></div>
-        <div class="split-col" data-choice="kite"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Kite lesson</h3><p>Paje, one of Africa's best kite spots. Afternoons are windiest.</p></div>
+        <div class="split-col" role="button" tabindex="0" data-choice="spice" data-title="Gewürzfarm" data-detail="Verkostungen, dazu die Kuza-Schwimmhöhle in der Nähe. Erst riechen, dann schwimmen." data-scene="scene-market"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Gewürzfarm</h3><p>Verkostungen, dazu die Kuza-Schwimmhöhle in der Nähe.</p></div>
+        <div class="split-col" role="button" tabindex="0" data-choice="kite" data-title="Kite-Kurs" data-detail="Paje, einer der besten Kite-Spots Afrikas. Nachmittags am windigsten — reinlehnen." data-scene="scene-dhow"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Kite-Kurs</h3><p>Paje, einer der besten Kite-Spots Afrikas. Nachmittags am windigsten.</p></div>
       </div>
-      <span class="tap-hint reveal d3">Tap to mark your pick</span>
+      <span class="tap-hint reveal d3">Antippen, um eure Wahl zu markieren</span>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="jaz" data-badge="Day 9 of 13">
+  <section class="screen has-track" data-phase="jaz" data-badge="Tag 9 von 13" data-left-scene="scene-dhow" data-right-scene="scene-night" data-default-scene="scene-dhow">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-dhow"/></svg></div>
-    <div class="content">
-      <div class="tag reveal">Tue 25 Aug &middot; Day 9 of 13</div>
-      <h2 class="title reveal d1">One last sunset sail</h2>
-      <p class="switch-text reveal d2">A dhow along the coast while the light goes gold.</p>
-      <div class="day-switcher reveal d3">
-        <button class="switch-btn active" data-text="A dhow along the coast while the light goes gold."><svg><use href="#i-boat"/></svg><span>Sail</span></button>
-        <button class="switch-btn" data-text="If it runs late, this is a good night for the sky once the sun's fully down."><svg><use href="#i-sun"/></svg><span>Stars</span></button>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-dhow"/></svg></div>
+    <div class="day-track">
+      <div class="day-panel day-panel-left">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Segeln</div>
+          <h2 class="title">Eine letzte Sunset-Fahrt</h2>
+          <p class="lens-detail">Ein Dhow entlang der Küste, während das Licht golden wird.</p>
+        </div>
+      </div>
+      <div class="day-panel day-panel-center">
+        <div class="content">
+          <div class="tag reveal">Di 25. Aug &middot; Tag 9 von 13</div>
+          <h2 class="title reveal d1">Eine letzte Sunset-Fahrt</h2>
+          <p class="teaser reveal d2">Goldenes Licht auf dem Wasser — segeln, oder für die Sterne bleiben.</p>
+          <div class="day-switcher reveal d3">
+          <button class="switch-btn switch-left" type="button" data-go="left" data-scene="scene-dhow" aria-label="Segeln"><svg><use href="#i-boat"/></svg><span>Segeln</span></button>
+          <button class="switch-btn switch-right" type="button" data-go="right" data-scene="scene-night" aria-label="Sterne"><svg><use href="#i-sun"/></svg><span>Sterne</span></button>
+        </div>
+          <span class="path-hint reveal d3">← links oder rechts tippen →</span>
+        </div>
+      </div>
+      <div class="day-panel day-panel-right">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Sterne</div>
+          <h2 class="title">Eine letzte Sunset-Fahrt</h2>
+          <p class="lens-detail">Wenn es spät wird: guter Abend für den Himmel, sobald die Sonne ganz weg ist.</p>
+        </div>
       </div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
@@ -541,65 +728,128 @@
     <div class="scrim"></div>
     <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-southcoast"/></svg></div>
     <div class="content">
-      <div class="eyebrow reveal">Kizimkazi, South Coast</div>
-      <h2 class="title reveal d1">Slow, and nowhere to be</h2>
-      <p class="tagline reveal d2">26 to 29 August, honeymoon pace</p>
+      <div class="eyebrow reveal">Kizimkazi, Südküste</div>
+      <h2 class="title reveal d1">Langsam, und nirgendwo hin</h2>
+      <p class="tagline reveal d2">26. bis 29. August, Flitterwochen-Tempo</p>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="kizimkazi" data-badge="Day 10 of 13">
+  <section class="screen has-track" data-phase="kizimkazi" data-badge="Tag 10 von 13" data-left-scene="scene-road" data-right-scene="scene-southcoast" data-default-scene="scene-road">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-road"/></svg></div>
-    <div class="content">
-      <div class="tag reveal">Wed 26 Aug &middot; Day 10 of 13</div>
-      <h2 class="title reveal d1">South, and slower</h2>
-      <p class="switch-text reveal d2">Check out of JAZ, drive down the coast.</p>
-      <div class="day-switcher reveal d3">
-        <button class="switch-btn active" data-text="Check out of JAZ, drive down the coast."><svg><use href="#i-road"/></svg><span>Transfer</span></button>
-        <button class="switch-btn" data-text="Check in, and the pace drops the moment you're there."><svg><use href="#i-sun"/></svg><span>Arrival</span></button>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-road"/></svg></div>
+    <div class="day-track">
+      <div class="day-panel day-panel-left">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Transfer</div>
+          <h2 class="title">Nach Süden, und langsamer</h2>
+          <p class="lens-detail">Auschecken im JAZ, die Küste hinunterfahren.</p>
+        </div>
+      </div>
+      <div class="day-panel day-panel-center">
+        <div class="content">
+          <div class="tag reveal">Mi 26. Aug &middot; Tag 10 von 13</div>
+          <h2 class="title reveal d1">Nach Süden, und langsamer</h2>
+          <p class="teaser reveal d2">Weg vom Osten — Fahrt öffnen, oder die Ankunftsruhe.</p>
+          <div class="day-switcher reveal d3">
+          <button class="switch-btn switch-left" type="button" data-go="left" data-scene="scene-road" aria-label="Transfer"><svg><use href="#i-road"/></svg><span>Transfer</span></button>
+          <button class="switch-btn switch-right" type="button" data-go="right" data-scene="scene-southcoast" aria-label="Ankunft"><svg><use href="#i-sun"/></svg><span>Ankunft</span></button>
+        </div>
+          <span class="path-hint reveal d3">← links oder rechts tippen →</span>
+        </div>
+      </div>
+      <div class="day-panel day-panel-right">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Ankunft</div>
+          <h2 class="title">Nach Süden, und langsamer</h2>
+          <p class="lens-detail">Einchecken — und das Tempo fällt, sobald ihr da seid.</p>
+        </div>
       </div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="kizimkazi" data-badge="Day 11 of 13">
+  <section class="screen has-track" data-phase="kizimkazi" data-badge="Tag 11 von 13" data-left-scene="scene-dolphin" data-right-scene="scene-reef" data-default-scene="scene-dolphin">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-dolphin"/></svg></div>
-    <div class="content">
-      <div class="tag reveal">Thu 27 Aug &middot; Day 11 of 13</div>
-      <h2 class="title reveal d1">Dolphins, before breakfast</h2>
-      <p class="switch-text reveal d2">Boats leave around 7 to 8am, look for pods along the coast.</p>
-      <div class="day-switcher reveal d3">
-        <button class="switch-btn active" data-text="Boats leave around 7 to 8am, look for pods along the coast."><svg><use href="#i-dolphin"/></svg><span>Dolphins</span></button>
-        <button class="switch-btn" data-text="Usually tacked on right after the dolphins, back well before breakfast."><svg><use href="#i-mask"/></svg><span>Snorkel</span></button>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-dolphin"/></svg></div>
+    <div class="day-track">
+      <div class="day-panel day-panel-left">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Delfine</div>
+          <h2 class="title">Delfine, vor dem Frühstück</h2>
+          <p class="lens-detail">Boote legen gegen 7 bis 8 Uhr ab, entlang der Küste nach Schulen Ausschau halten.</p>
+        </div>
+      </div>
+      <div class="day-panel day-panel-center">
+        <div class="content">
+          <div class="tag reveal">Do 27. Aug &middot; Tag 11 von 13</div>
+          <h2 class="title reveal d1">Delfine, vor dem Frühstück</h2>
+          <p class="teaser reveal d2">Frühes Wasser — Delfine, oder Schnorcheln direkt danach.</p>
+          <div class="day-switcher reveal d3">
+          <button class="switch-btn switch-left" type="button" data-go="left" data-scene="scene-dolphin" aria-label="Delfine"><svg><use href="#i-dolphin"/></svg><span>Delfine</span></button>
+          <button class="switch-btn switch-right" type="button" data-go="right" data-scene="scene-reef" aria-label="Schnorcheln"><svg><use href="#i-mask"/></svg><span>Schnorcheln</span></button>
+        </div>
+          <span class="path-hint reveal d3">← links oder rechts tippen →</span>
+        </div>
+      </div>
+      <div class="day-panel day-panel-right">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Schnorcheln</div>
+          <h2 class="title">Delfine, vor dem Frühstück</h2>
+          <p class="lens-detail">Meist direkt nach den Delfinen drangehängt, lange vor dem Frühstück wieder zurück.</p>
+        </div>
       </div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-phase="kizimkazi" data-badge="Day 12 of 13">
+  <section class="screen has-track" data-phase="kizimkazi" data-badge="Tag 12 von 13" data-left-scene="scene-kitchen" data-right-scene="scene-dhow" data-default-scene="scene-kitchen">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-kitchen"/></svg></div>
-    <div class="content">
-      <div class="tag reveal">Fri 28 Aug &middot; Day 12 of 13</div>
-      <h2 class="title reveal d1">Cook, then sail into the dark</h2>
-      <p class="switch-text reveal d2">Your cooking class, already booked.</p>
-      <div class="day-switcher reveal d3">
-        <button class="switch-btn active" data-text="Your cooking class, already booked."><svg><use href="#i-pot"/></svg><span>Cooking</span></button>
-        <button class="switch-btn" data-text="Round off the evening with one more sail on the water."><svg><use href="#i-boat"/></svg><span>Sunset sail</span></button>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use class="scene-use" href="#scene-kitchen"/></svg></div>
+    <div class="day-track">
+      <div class="day-panel day-panel-left">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Kochen</div>
+          <h2 class="title">Kochen, dann in die Dunkelheit segeln</h2>
+          <p class="lens-detail">Euer Kochkurs, schon gebucht.</p>
+        </div>
+      </div>
+      <div class="day-panel day-panel-center">
+        <div class="content">
+          <div class="tag reveal">Fr 28. Aug &middot; Tag 12 von 13</div>
+          <h2 class="title reveal d1">Kochen, dann in die Dunkelheit segeln</h2>
+          <p class="teaser reveal d2">Letzter ganzer Tag — Kochkurs, oder noch eine Fahrt.</p>
+          <div class="day-switcher reveal d3">
+          <button class="switch-btn switch-left" type="button" data-go="left" data-scene="scene-kitchen" aria-label="Kochen"><svg><use href="#i-pot"/></svg><span>Kochen</span></button>
+          <button class="switch-btn switch-right" type="button" data-go="right" data-scene="scene-dhow" aria-label="Sunset-Segel"><svg><use href="#i-boat"/></svg><span>Sunset-Segel</span></button>
+        </div>
+          <span class="path-hint reveal d3">← links oder rechts tippen →</span>
+        </div>
+      </div>
+      <div class="day-panel day-panel-right">
+        <div class="content">
+          <button class="panel-back" type="button" data-go="center" aria-label="Zurück zur Tagesübersicht"><svg><use href="#i-chevron"/></svg> Zurück</button>
+          <div class="tag">Sunset-Segel</div>
+          <h2 class="title">Kochen, dann in die Dunkelheit segeln</h2>
+          <p class="lens-detail">Den Abend mit einer weiteren Fahrt auf dem Wasser abrunden.</p>
+        </div>
       </div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
   </section>
 
-  <section class="screen" data-badge="Day 13 of 13">
+  <section class="screen" data-badge="Tag 13 von 13">
     <div class="scrim"></div>
     <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-night"/></svg></div>
     <div class="content">
-      <div class="tag reveal">Sat 29 Aug &middot; Day 13 of 13</div>
-      <h2 class="title reveal d1">Homeward</h2>
-      <p class="body-text reveal d2">7:00am departure. Coffee waits at the airport.</p>
+      <div class="tag reveal">Sa 29. Aug &middot; Tag 13 von 13</div>
+      <h2 class="title reveal d1">Heimwärts</h2>
+      <p class="body-text reveal d2">Abflug 7:00 Uhr. Kaffee wartet am Flughafen.</p>
       <div class="ticket-route reveal d3" style="margin-top:14px;">ZNZ <span class="mono">&rarr;</span> FRA</div>
     </div>
     <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
@@ -608,15 +858,25 @@
   <section class="screen">
     <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-outro"/></svg></div>
     <div class="content">
-      <h2 class="title reveal" style="font-size:clamp(2.4rem, 10vw, 3.2rem);">Have the best trip</h2>
-      <p class="body-text reveal d1">Everything past the safari and the cooking class is yours to shuffle. Karibu, and safe travels.</p>
-      <footer class="note reveal d2">Tap the dots on the right to jump between Stone Town, JAZ, and Kizimkazi any time.</footer>
+      <h2 class="title reveal" style="font-size:clamp(2.6rem, 10vw, 3.4rem);">Habt die beste Reise</h2>
+      <p class="body-text reveal d1">Alles außer Safari und Kochkurs dürft ihr umsortieren. Karibu, und gute Reise.</p>
+      <footer class="note reveal d2">Pfad antippen, um einen Tag zu öffnen. An Wahltagen: eins wählen — eure Entscheidung bleibt. Die Punkte rechts springen zwischen Stone Town, JAZ und Kizimkazi.</footer>
     </div>
   </section>
 
 </main>
 
-<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 32 32" style="transform:rotate(180deg); color:var(--ink);"><use href="#i-chevron"/></svg></button>
+<button class="to-top" id="toTop" aria-label="Nach oben"><svg viewBox="0 0 32 32" style="transform:rotate(180deg); color:var(--ink);"><use href="#i-chevron"/></svg></button>
+
+<div class="choice-sheet" id="choiceSheet" aria-hidden="true">
+  <div class="choice-sheet-backdrop" id="choiceSheetBackdrop"></div>
+  <div class="choice-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="choice-sheet-close" id="choiceSheetClose" type="button" aria-label="Schließen">×</button>
+    <div class="sheet-kicker">Eure Wahl</div>
+    <h2 class="title sheet-title" id="sheetTitle"></h2>
+    <p class="sheet-body" id="sheetBody"></p>
+  </div>
+</div>
 
 <script>
   const sky = document.getElementById('sky');
@@ -627,6 +887,10 @@
   const nextCues = document.querySelectorAll('.next-cue');
   const badge = document.getElementById('dayBadge');
   const badgeText = badge.querySelector('.badge-text');
+  const choiceSheet = document.getElementById('choiceSheet');
+  const sheetTitle = document.getElementById('sheetTitle');
+  const sheetBody = document.getElementById('sheetBody');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const accentByPhase = {
     stonetown: 'var(--orange)',
@@ -716,30 +980,130 @@
 
   nextCues.forEach(cue=>{
     cue.addEventListener('click', ()=>{
+      const screen = cue.closest('.screen');
+      if(screen && (screen.classList.contains('track-left') || screen.classList.contains('track-right'))){
+        screen.classList.remove('track-left', 'track-right');
+        if(screen.dataset.defaultScene) setScene(screen, screen.dataset.defaultScene);
+        return;
+      }
       window.scrollBy({top: window.innerHeight, behavior:'smooth'});
     });
   });
 
   toTop.addEventListener('click', ()=>{ window.scrollTo({top:0, behavior:'smooth'}); });
 
-  document.querySelectorAll('.day-switcher').forEach(group=>{
-    const buttons = group.querySelectorAll('.switch-btn');
-    const textEl = group.parentElement.querySelector('.switch-text');
-    buttons.forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        if(btn.classList.contains('active')) return;
-        buttons.forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        if(textEl){
-          textEl.style.opacity = '0';
-          setTimeout(()=>{ textEl.textContent = btn.dataset.text; textEl.style.opacity = '1'; }, 180);
-        }
-      });
+  function setScene(screen, sceneId){
+    if(!sceneId) return;
+    const scene = screen.querySelector('.scene');
+    const useEl = screen.querySelector('.scene-use');
+    if(!useEl) return;
+    const nextHref = '#' + sceneId;
+    if(useEl.getAttribute('href') === nextHref) return;
+    if(screen._sceneTimer) clearTimeout(screen._sceneTimer);
+    const apply = ()=>{
+      useEl.setAttribute('href', nextHref);
+      if(scene) scene.classList.remove('is-swapping');
+      screen._sceneTimer = null;
+    };
+    if(reduceMotion || !scene){ apply(); return; }
+    scene.classList.add('is-swapping');
+    screen._sceneTimer = setTimeout(apply, 180);
+  }
+
+  /* —— Day lens horizontal tracks (left / center / right) —— */
+  document.querySelectorAll('.screen.has-track').forEach(screen=>{
+    const defaultScene = screen.dataset.defaultScene;
+    const leftScene = screen.dataset.leftScene;
+    const rightScene = screen.dataset.rightScene;
+
+    function go(dir){
+      screen.classList.remove('track-left', 'track-right');
+      if(dir === 'left'){
+        screen.classList.add('track-left');
+        setScene(screen, leftScene || defaultScene);
+      } else if(dir === 'right'){
+        screen.classList.add('track-right');
+        setScene(screen, rightScene || defaultScene);
+      } else {
+        setScene(screen, defaultScene);
+      }
+    }
+
+    screen.querySelectorAll('[data-go]').forEach(el=>{
+      el.addEventListener('click', ()=> go(el.dataset.go));
     });
+
+    let touchX = null;
+    screen.addEventListener('touchstart', (e)=>{
+      touchX = e.changedTouches[0].clientX;
+    }, {passive:true});
+    screen.addEventListener('touchend', (e)=>{
+      if(touchX == null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      const onSide = screen.classList.contains('track-left') || screen.classList.contains('track-right');
+      if(onSide && Math.abs(dx) > 60) go('center');
+      else if(!onSide && dx > 70) go('left');
+      else if(!onSide && dx < -70) go('right');
+    }, {passive:true});
   });
 
-  document.querySelectorAll('.split-col').forEach(col=>{
-    col.addEventListener('click', ()=>{ col.classList.toggle('chosen'); });
+  /* —— Pick one: exclusive + sheet + memory —— */
+  function closeSheet(){
+    choiceSheet.classList.remove('open');
+    choiceSheet.setAttribute('aria-hidden', 'true');
+  }
+
+  function openSheet(title, detail){
+    sheetTitle.textContent = title;
+    sheetBody.textContent = detail;
+    choiceSheet.classList.add('open');
+    choiceSheet.setAttribute('aria-hidden', 'false');
+  }
+
+  document.getElementById('choiceSheetClose').addEventListener('click', closeSheet);
+  document.getElementById('choiceSheetBackdrop').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && choiceSheet.classList.contains('open')) closeSheet();
+  });
+
+  document.querySelectorAll('.screen.has-pick').forEach(screen=>{
+    const cols = screen.querySelectorAll('.split-col');
+    const hint = screen.querySelector('.tap-hint');
+    const storageKey = screen.dataset.pickKey;
+    const defaultScene = screen.dataset.defaultScene;
+
+    function applyChoice(choice, {openOverlay} = {openOverlay:true}){
+      const col = [...cols].find(c => c.dataset.choice === choice);
+      if(!col) return;
+      cols.forEach(c=>c.classList.remove('chosen'));
+      col.classList.add('chosen');
+      screen.classList.add('is-picked');
+      if(hint) hint.textContent = 'Eure Wahl · die andere antippen zum Ändern';
+      setScene(screen, col.dataset.scene);
+      try{ localStorage.setItem(storageKey, choice); }catch(_){}
+      if(openOverlay) openSheet(col.dataset.title, col.dataset.detail);
+    }
+
+    cols.forEach(col=>{
+      const activate = ()=>{
+        const already = col.classList.contains('chosen');
+        applyChoice(col.dataset.choice, {openOverlay: true});
+        if(already) openSheet(col.dataset.title, col.dataset.detail);
+      };
+      col.addEventListener('click', activate);
+      col.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); activate(); }
+      });
+    });
+
+    let saved = null;
+    try{ saved = localStorage.getItem(storageKey); }catch(_){}
+    if(saved){
+      applyChoice(saved, {openOverlay:false});
+    } else if(defaultScene){
+      setScene(screen, defaultScene);
+    }
   });
 </script>
 
