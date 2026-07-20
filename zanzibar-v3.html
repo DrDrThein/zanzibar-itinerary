@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1F26">
+<title>Zanzibar, 16 to 29 August</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Karla:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1F26;
+    --cream:#F5EFE2;
+    --muted:#B9C7C6;
+    --orange:#F2803C;
+    --lagoon:#33C2C2;
+    --coral:#E4788C;
+    --sky-top:#0B1F26;
+    --sky-bottom:#122E37;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-snap-type:y mandatory; scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--ink); color:var(--cream);
+    font-family:'Karla', sans-serif; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2{font-family:'Fraunces', serif; font-weight:600; margin:0;}
+  p{margin:0;}
+  .mono{font-family:'Space Mono', monospace;}
+  ::selection{background:var(--orange); color:var(--ink);}
+  svg text{font-family:'Space Mono', monospace;}
+
+  .sky{position:fixed; inset:0; z-index:-2;
+    background:linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));}
+
+  .progress-track{position:fixed; top:0; left:0; width:100%; height:3px; z-index:60; background:rgba(245,239,226,0.08);}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--orange), var(--lagoon), var(--coral));}
+
+  .daybadge{position:fixed; top:calc(14px + env(safe-area-inset-top)); left:calc(14px + env(safe-area-inset-left));
+    z-index:45; display:flex; align-items:center; gap:7px;
+    font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.07em; text-transform:uppercase;
+    background:rgba(6,16,20,0.6); backdrop-filter:blur(8px); border:1px solid rgba(245,239,226,0.2);
+    color:var(--cream); padding:7px 13px 7px 10px; border-radius:999px;
+    opacity:0; transform:translateY(-6px); transition:opacity 0.35s ease, transform 0.35s ease;}
+  .daybadge.visible{opacity:1; transform:translateY(0);}
+  .daybadge .dot-accent{width:7px; height:7px; border-radius:50%; background:var(--badge-accent, var(--cream)); flex:none;}
+
+  .dotnav{position:fixed; right:calc(14px + env(safe-area-inset-right)); top:50%; transform:translateY(-50%);
+    z-index:40; display:flex; flex-direction:column; gap:12px;}
+  .dot{width:9px; height:9px; border-radius:50%; background:rgba(245,239,226,0.3); border:none; padding:0;
+    cursor:pointer; transition:all 0.3s;}
+  .dot.active{width:12px; height:12px; background:var(--dotc, var(--cream)); box-shadow:0 0 10px var(--dotc, var(--cream));}
+  .dot[data-phase="stonetown"]{--dotc:var(--orange);}
+  .dot[data-phase="jaz"]{--dotc:var(--lagoon);}
+  .dot[data-phase="kizimkazi"]{--dotc:var(--coral);}
+
+  .to-top{position:fixed; right:calc(14px + env(safe-area-inset-right)); bottom:calc(18px + env(safe-area-inset-bottom));
+    z-index:55; width:40px; height:40px; border-radius:50%; background:var(--cream); color:var(--ink);
+    border:none; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    opacity:0; pointer-events:none; transform:translateY(10px); transition:opacity 0.3s, transform 0.3s;}
+  .to-top.visible{opacity:1; pointer-events:auto; transform:translateY(0);}
+  .to-top svg{width:16px; height:16px;}
+
+  .screen{position:relative; min-height:100vh; min-height:100svh; width:100%;
+    scroll-snap-align:start; scroll-snap-stop:always;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:110px 26px 42vh; overflow:hidden;}
+  .screen[data-phase="stonetown"]{--accent:var(--orange);}
+  .screen[data-phase="jaz"]{--accent:var(--lagoon);}
+  .screen[data-phase="kizimkazi"]{--accent:var(--coral);}
+  .screen:not([data-phase]){--accent:var(--muted);}
+
+  .scrim{position:absolute; top:0; left:0; right:0; height:64%; z-index:1; pointer-events:none;
+    background:linear-gradient(to bottom, rgba(4,10,13,0.6), rgba(4,10,13,0));}
+
+  .scene{position:absolute; left:0; right:0; bottom:0; height:40vh; z-index:0;
+    opacity:0; transform:translateY(18px) scale(1.03);
+    transition:opacity 1s ease, transform 1.1s ease;}
+  .screen.in-view .scene{opacity:1; transform:translateY(0) scale(1);}
+  .scene-svg{width:100%; height:100%; display:block;}
+
+  .content{position:relative; z-index:2; max-width:480px;}
+  .tag{font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);}
+  .eyebrow{font-family:'Space Mono', monospace; font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent);}
+  h2.title{font-size:clamp(2.1rem, 9vw, 2.9rem); line-height:1.02; margin-top:8px; letter-spacing:-0.01em;}
+  .hero h1{font-size:clamp(3.4rem, 19vw, 5.2rem); line-height:0.94; letter-spacing:-0.02em; margin-top:10px;
+    background:linear-gradient(120deg, var(--cream) 45%, var(--lagoon));
+    -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .subline{font-family:'Fraunces', serif; font-style:italic; font-weight:500; font-size:1.05rem; opacity:0.92; margin-top:10px;}
+  .body-text{margin-top:14px; font-size:0.98rem; line-height:1.55; opacity:0.92; max-width:38ch;}
+  .tagline{font-family:'Fraunces', serif; font-style:italic; font-weight:500; color:var(--muted); font-size:1rem; margin-top:8px;}
+
+  .switch-text{margin-top:14px; font-size:0.98rem; line-height:1.55; max-width:38ch; min-height:4.8em;
+    transition:opacity 0.2s ease, transform 0.7s ease;}
+  .day-switcher{display:flex; gap:10px; margin-top:6px; flex-wrap:wrap;}
+  .switch-btn{display:flex; align-items:center; gap:8px; padding:9px 16px 9px 12px; border-radius:999px;
+    background:rgba(245,239,226,0.08); border:1px solid rgba(245,239,226,0.28); color:var(--cream);
+    font-family:'Karla', sans-serif; font-weight:700; font-size:0.86rem; cursor:pointer;
+    transition:background 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;}
+  .switch-btn svg{width:19px; height:19px; flex:none;}
+  .switch-btn:active{transform:scale(0.95);}
+  .switch-btn.active{background:var(--accent); border-color:var(--accent); color:var(--ink);}
+
+  .pick-tag{display:inline-block; font-family:'Space Mono', monospace; font-size:0.62rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:5px; padding:2px 7px; margin-top:10px;}
+
+  .split-row{display:flex; gap:10px; margin-top:14px;}
+  .split-col{position:relative; flex:1; cursor:pointer; background:rgba(245,239,226,0.06);
+    border:1px solid rgba(245,239,226,0.16); border-radius:14px; padding:13px 12px;
+    transition:background 0.25s, border-color 0.25s, transform 0.15s;}
+  .split-col:active{transform:scale(0.97);}
+  .split-col.chosen{border-color:var(--accent); background:rgba(245,239,226,0.11);}
+  .split-col h3{font-family:'Fraunces', serif; font-weight:600; font-size:1.02rem; margin:0 0 5px;}
+  .split-col p{font-size:0.8rem; line-height:1.4; opacity:0.85; margin:0;}
+  .check-badge{position:absolute; top:9px; right:9px; width:20px; height:20px; border-radius:50%;
+    background:var(--accent); color:var(--ink); display:flex; align-items:center; justify-content:center;
+    opacity:0; transform:scale(0.4); transition:opacity 0.25s, transform 0.25s;}
+  .check-badge svg{width:12px; height:12px;}
+  .split-col.chosen .check-badge{opacity:1; transform:scale(1);}
+  .tap-hint{display:block; margin-top:12px; font-family:'Space Mono', monospace; font-size:0.68rem;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--muted);}
+
+  .next-cue{position:absolute; left:0; right:0; bottom:14px; z-index:3; display:flex; justify-content:center;
+    cursor:pointer; background:none; border:none; color:var(--cream); opacity:0.75;}
+  .next-cue svg{width:22px; height:22px; animation:bob 2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);}}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.d1{transition-delay:0.12s;}
+  .reveal.d2{transition-delay:0.24s;}
+  .reveal.d3{transition-delay:0.36s;}
+  .screen.in-view .reveal{opacity:1; transform:translateY(0);}
+
+  .ticket-route{font-family:'Space Mono', monospace; font-weight:700; font-size:1.4rem; letter-spacing:0.02em;}
+
+  footer.note{position:relative; z-index:2; max-width:420px; font-size:0.85rem; color:var(--muted); line-height:1.5; margin-top:22px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-snap-type:none; scroll-behavior:auto;}
+    .scene, .reveal, .next-cue svg, .dot, .to-top, .switch-btn, .split-col, .daybadge{transition:none; animation:none;}
+    .screen .scene, .screen .reveal{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+
+<!-- small activity icons -->
+<symbol id="i-plane" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 L28 6 L15 29 L12 19 L3 18 Z"/><path d="M12 19 L28 6"/></symbol>
+<symbol id="i-market" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16 C6 23 10 27 16 27 C22 27 26 23 26 16"/><ellipse cx="16" cy="16" rx="11" ry="3"/><line x1="22" y1="6" x2="14" y2="17"/><circle cx="13" cy="21" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="22" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-binoculars" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="20" r="6"/><circle cx="21" cy="20" r="6"/><path d="M13 14 L12 6 L14 6 L15 13"/><path d="M19 13 L18 6 L20 6 L19 14"/><line x1="14" y1="8" x2="18" y2="8"/></symbol>
+<symbol id="i-tortoise" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 C7 10 11 7 16 7 C21 7 25 10 25 17 C25 21 21 23 16 23 C11 23 7 21 7 17 Z"/><path d="M16 7 L16 23 M9 12 L23 12 M9 20 L23 20"/><circle cx="5" cy="16" r="2"/><line x1="10" y1="22" x2="8" y2="26"/><line x1="22" y1="22" x2="24" y2="26"/><line x1="11" y1="10" x2="9" y2="7"/><line x1="21" y1="10" x2="23" y2="7"/></symbol>
+<symbol id="i-mask" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="14" height="16" rx="7"/><circle cx="14" cy="17" r="3.2"/><path d="M21 11 Q27 8 26 3"/></symbol>
+<symbol id="i-sun" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="16" y1="26" x2="16" y2="30"/><line x1="2" y1="16" x2="6" y2="16"/><line x1="26" y1="16" x2="30" y2="16"/><line x1="6" y1="6" x2="9" y2="9"/><line x1="23" y1="23" x2="26" y2="26"/><line x1="26" y1="6" x2="23" y2="9"/><line x1="9" y1="23" x2="6" y2="26"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4 C25 7 26 18 16 28 C6 18 7 7 16 4 Z"/><path d="M16 8 L16 24"/></symbol>
+<symbol id="i-kite" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 L27 15 L16 27 L5 15 Z"/><line x1="16" y1="3" x2="16" y2="27"/><line x1="5" y1="15" x2="27" y2="15"/><path d="M16 27 Q14 29 16 30 Q18 31 16 32"/></symbol>
+<symbol id="i-boat" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22 Q16 27 27 22 L24 17 L8 17 Z"/><line x1="16" y1="17" x2="16" y2="4"/><path d="M16 5 L25 17 L16 17 Z"/></symbol>
+<symbol id="i-dolphin" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 C8 10 14 8 19 11 C18 13 19 15 22 14 C26 12 27 7 27 7 C28 12 26 18 20 21 C15 24 8 24 3 22 Z"/><circle cx="10" cy="15" r="0.9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pot" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15 L26 15 L24 26 Q16 30 8 26 Z"/><path d="M6 15 Q1 15 1 11"/><path d="M26 15 Q31 15 31 11"/><path d="M12 9 Q10 5 12 1"/><path d="M20 9 Q18 5 20 1"/></symbol>
+<symbol id="i-road" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 29 L14 3 L18 3 L21 29 Z"/><line x1="16" y1="25" x2="16" y2="21" stroke-dasharray="2 3"/><line x1="16" y1="17" x2="16" y2="13" stroke-dasharray="2 3"/><line x1="16" y1="9" x2="16" y2="6" stroke-dasharray="2 3"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12 L16 21 L25 12"/></symbol>
+<symbol id="i-check" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17 L13 24 L26 8"/></symbol>
+
+<!-- scene illustrations, all silhouette shapes on a 400x200 stage -->
+<symbol id="scene-dhow" viewBox="0 0 400 200">
+  <circle cx="315" cy="55" r="24" fill="#F2803C"/>
+  <path d="M70 45 q7 -9 14 0 q7 -9 14 0" stroke="#0B1F26" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M130 60 q7 -9 14 0 q7 -9 14 0" stroke="#0B1F26" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="198" y="55" width="4" height="65" fill="#0B1F26"/>
+  <path d="M202 58 L238 116 L202 116 Z" fill="#0B1F26"/>
+  <path d="M150 138 C170 152,230 152,250 138 L236 118 L164 118 Z" fill="#0B1F26"/>
+  <path d="M0 150 C40 140,80 158,120 148 C160 138,200 156,240 146 C280 136,320 154,360 144 C380 139,390 142,400 146 L400 200 L0 200 Z" fill="#0B1F26"/>
+</symbol>
+
+<symbol id="scene-night" viewBox="0 0 400 200">
+  <circle cx="40" cy="30" r="1.6" fill="#F5EFE2" opacity="0.8"/>
+  <circle cx="90" cy="55" r="1.2" fill="#F5EFE2" opacity="0.6"/>
+  <circle cx="150" cy="25" r="1.6" fill="#F5EFE2" opacity="0.8"/>
+  <circle cx="250" cy="40" r="1.2" fill="#F5EFE2" opacity="0.5"/>
+  <circle cx="290" cy="20" r="1.6" fill="#F5EFE2" opacity="0.75"/>
+  <circle cx="360" cy="45" r="1.2" fill="#F5EFE2" opacity="0.6"/>
+  <circle cx="20" cy="90" r="1.2" fill="#F5EFE2" opacity="0.5"/>
+  <path d="M50 155 C140 120,230 95,320 65" stroke="#0B1F26" stroke-width="2" stroke-dasharray="3 7" fill="none"/>
+  <path d="M60 130 L330 55 L205 175 L172 138 L60 130 Z" fill="#0B1F26"/>
+  <path d="M172 138 L330 55" stroke="#0B1F26" stroke-width="2"/>
+  <path d="M0 200 L0 175 L20 175 L20 160 L35 160 L35 178 L55 178 L55 165 L75 165 L75 180 L400 180 L400 200 Z" fill="#0B1F26"/>
+</symbol>
+
+<symbol id="scene-stonetown" viewBox="0 0 400 200">
+  <circle cx="55" cy="38" r="13" fill="#F5EFE2" opacity="0.85"/>
+  <path d="M0 200 L0 140 L20 140 L20 120 L40 120 L40 145 L60 145 L60 110 Q75 95 90 110 L90 145 L120 145 L120 130 L140 130 L140 150 L170 150 L170 115 Q185 100 200 115 L200 150 L230 150 L230 125 L250 125 L250 148 L280 148 L280 105 Q300 88 320 105 L320 148 L350 148 L350 130 L370 130 L370 155 L400 155 L400 200 Z" fill="#0B1F26"/>
+  <circle cx="90" cy="128" r="3" fill="#F2803C"/>
+  <circle cx="200" cy="122" r="3" fill="#F2803C"/>
+  <circle cx="300" cy="112" r="3" fill="#F2803C"/>
+</symbol>
+
+<symbol id="scene-market" viewBox="0 0 400 200">
+  <rect x="0" y="168" width="400" height="32" fill="#0B1F26"/>
+  <path d="M55 168 C55 148,85 138,115 138 C145 138,175 148,175 168 Z" fill="#0B1F26"/>
+  <ellipse cx="115" cy="137" rx="26" ry="8" fill="#F2803C"/>
+  <path d="M170 168 C170 150,196 141,222 141 C248 141,274 150,274 168 Z" fill="#0B1F26"/>
+  <ellipse cx="222" cy="140" rx="24" ry="7" fill="#E4788C"/>
+  <path d="M270 168 C270 150,294 142,318 142 C342 142,366 150,366 168 Z" fill="#0B1F26"/>
+  <ellipse cx="318" cy="141" rx="22" ry="6.5" fill="#F5EFE2"/>
+  <line x1="45" y1="100" x2="30" y2="150" stroke="#0B1F26" stroke-width="4" stroke-linecap="round"/>
+  <path d="M14 152 C14 165,24 172,34 172 C44 172,54 165,54 152 Z" fill="#0B1F26"/>
+</symbol>
+
+<symbol id="scene-safari" viewBox="0 0 400 200">
+  <circle cx="335" cy="52" r="26" fill="#F2803C"/>
+  <path d="M0 190 Q100 165 200 185 T400 175 L400 200 L0 200 Z" fill="#0B1F26"/>
+  <rect x="79" y="115" width="6" height="65" fill="#0B1F26"/>
+  <ellipse cx="82" cy="105" rx="56" ry="15" fill="#0B1F26"/>
+  <g fill="#0B1F26">
+    <ellipse cx="230" cy="165" rx="34" ry="18"/>
+    <circle cx="270" cy="150" r="13"/>
+    <path d="M280 150 Q296 148 298 162 Q290 160 282 156 Z"/>
+    <path d="M262 140 Q256 122 260 108 Q266 122 268 140 Z"/>
+    <rect x="205" y="178" width="6" height="16"/>
+    <rect x="220" y="180" width="6" height="16"/>
+    <rect x="245" y="180" width="6" height="16"/>
+    <rect x="258" y="178" width="6" height="16"/>
+  </g>
+</symbol>
+
+<symbol id="scene-island" viewBox="0 0 400 200">
+  <path d="M0 150 C60 140,120 158,180 148 C240 138,300 156,400 146 L400 200 L0 200 Z" fill="#0B1F26"/>
+  <ellipse cx="230" cy="150" rx="70" ry="16" fill="#0B1F26"/>
+  <path d="M200 150 C198 130,204 116,212 108 C210 122,212 138,216 150 Z" fill="#0B1F26"/>
+  <path d="M260 150 C262 132,256 120,248 112 C252 126,250 140,246 150 Z" fill="#0B1F26"/>
+  <path d="M90 150 C90 130,105 118,120 118 C135 118,150 128,150 148 C150 158,135 165,120 165 C105 165,90 160,90 150 Z" fill="#0B1F26"/>
+  <path d="M92 148 L86 152 M148 148 L154 152 M100 128 L94 122 M138 128 L144 122" stroke="#0B1F26" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="70" cy="146" r="1.6" fill="#0B1F26"/>
+</symbol>
+
+<symbol id="scene-lagoon" viewBox="0 0 400 200">
+  <path d="M0 165 L400 165 L400 200 L0 200 Z" fill="#0B1F26"/>
+  <path d="M0 145 C60 155,340 155,400 145 L400 165 L0 165 Z" fill="#0B1F26"/>
+  <path d="M55 175 C50 130,58 95,72 75 C68 105,66 140,66 175 Z" fill="#0B1F26"/>
+  <path d="M72 80 C55 72,42 76,34 68 M72 80 C88 70,98 72,108 62 M72 80 C60 62,62 50,54 40 M72 80 C82 60,96 56,100 44" stroke="#0B1F26" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M345 175 C340 130,348 95,362 75 C358 105,356 140,356 175 Z" fill="#0B1F26"/>
+  <path d="M362 80 C345 72,332 76,324 68 M362 80 C378 70,388 72,398 62 M362 80 C350 62,352 50,344 40" stroke="#0B1F26" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M160 160 L160 130 Q160 120 172 120 L172 160 Z" fill="#0B1F26"/>
+  <path d="M228 160 L228 130 Q228 120 240 120 L240 160 Z" fill="#0B1F26"/>
+  <path d="M150 125 Q200 100 250 125" stroke="#0B1F26" stroke-width="4" fill="none" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="scene-road" viewBox="0 0 400 200">
+  <path d="M-20 60 C60 42,100 100,180 92 C260 84,300 150,420 132 L420 172 C300 190,260 122,180 132 C100 142,60 82,-20 100 Z" fill="#0B1F26"/>
+  <path d="M-10 78 C70 62,105 116,182 108 C258 100,296 162,410 148" stroke="#F5EFE2" stroke-width="2" stroke-dasharray="6 8" opacity="0.5" fill="none"/>
+  <ellipse cx="40" cy="40" rx="18" ry="9" fill="#0B1F26"/>
+  <ellipse cx="330" cy="185" rx="24" ry="10" fill="#0B1F26"/>
+</symbol>
+
+<symbol id="scene-reef" viewBox="0 0 400 200">
+  <circle cx="70" cy="60" r="4" fill="#F5EFE2" opacity="0.3"/>
+  <circle cx="130" cy="40" r="3" fill="#F5EFE2" opacity="0.25"/>
+  <circle cx="250" cy="70" r="3.5" fill="#F5EFE2" opacity="0.3"/>
+  <circle cx="310" cy="45" r="2.5" fill="#F5EFE2" opacity="0.25"/>
+  <path d="M40 190 L48 160 L56 190 M50 185 L58 165 L66 185" stroke="#0B1F26" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M320 190 L330 155 L340 190 M332 188 L342 162 L352 188" stroke="#0B1F26" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M150 190 Q160 150 175 190" stroke="#0B1F26" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M100 130 C112 126,122 130,132 128 C126 134,116 136,106 136 Z" fill="#0B1F26"/>
+  <path d="M132 128 L142 125 L142 132 Z" fill="#0B1F26"/>
+  <circle cx="106" cy="130" r="0.9" fill="#F5EFE2"/>
+  <path d="M230 100 C244 95,256 100,268 97 C260 105,248 108,236 107 Z" fill="#0B1F26"/>
+  <path d="M268 97 L280 93 L279 102 Z" fill="#0B1F26"/>
+  <circle cx="236" cy="101" r="0.9" fill="#F5EFE2"/>
+</symbol>
+
+<symbol id="scene-split-relax" viewBox="0 0 400 200">
+  <line x1="200" y1="30" x2="200" y2="170" stroke="#F5EFE2" stroke-width="1" stroke-dasharray="2 7" opacity="0.35"/>
+  <text x="200" y="105" text-anchor="middle" fill="#F5EFE2" opacity="0.55" font-size="11">OR</text>
+  <rect x="92" y="120" width="10" height="40" fill="#0B1F26"/>
+  <path d="M97 120 C90 112,90 104,97 96 C104 104,104 112,97 120 Z" fill="#F2803C"/>
+  <path d="M60 165 C60 155,130 155,130 165 Z" fill="#0B1F26"/>
+  <path d="M290 150 Q280 130 296 118 C300 128,300 140,296 150 Z" fill="#0B1F26"/>
+  <circle cx="305" cy="120" r="12" fill="#0B1F26"/>
+  <circle cx="298" cy="112" r="4" fill="#0B1F26"/>
+  <circle cx="313" cy="112" r="4" fill="#0B1F26"/>
+  <path d="M296 130 C296 145,318 145,318 130 Z" fill="#0B1F26"/>
+  <path d="M270 150 L340 150" stroke="#0B1F26" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="scene-split-active" viewBox="0 0 400 200">
+  <line x1="200" y1="30" x2="200" y2="170" stroke="#F5EFE2" stroke-width="1" stroke-dasharray="2 7" opacity="0.35"/>
+  <text x="200" y="105" text-anchor="middle" fill="#F5EFE2" opacity="0.55" font-size="11">OR</text>
+  <path d="M70 165 C70 145,85 132,100 132 C115 132,130 145,130 165 Z" fill="#0B1F26"/>
+  <ellipse cx="100" cy="131" rx="18" ry="6" fill="#F2803C"/>
+  <path d="M60 100 C68 90,80 90,88 82 C82 92,80 102,72 108 Z" fill="#0B1F26"/>
+  <path d="M300 60 L322 90 L300 120 L278 90 Z" fill="#0B1F26"/>
+  <line x1="300" y1="60" x2="300" y2="120" stroke="#0B1F26" stroke-width="1.5"/>
+  <line x1="278" y1="90" x2="322" y2="90" stroke="#0B1F26" stroke-width="1.5"/>
+  <path d="M300 120 Q296 128 300 134 Q304 140 300 146 Q296 152 300 158" stroke="#0B1F26" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M340 70 C350 68,356 74,360 70 M345 82 C355 80,361 86,365 82" stroke="#0B1F26" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+</symbol>
+
+<symbol id="scene-southcoast" viewBox="0 0 400 200">
+  <circle cx="320" cy="120" r="20" fill="#E4788C"/>
+  <path d="M0 150 L400 150 L400 200 L0 200 Z" fill="#0B1F26"/>
+  <path d="M0 138 C120 148,280 148,400 138 L400 150 L0 150 Z" fill="#0B1F26"/>
+  <path d="M60 160 C56 130,62 105,74 90 C70 112,68 138,68 160 Z" fill="#0B1F26"/>
+  <path d="M74 94 C60 88,50 90,42 84 M74 94 C88 86,96 88,106 80" stroke="#0B1F26" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M170 150 C170 140,230 140,230 150 L226 138 Q200 130 174 138 Z" fill="#0B1F26"/>
+</symbol>
+
+<symbol id="scene-dolphin" viewBox="0 0 400 200">
+  <circle cx="200" cy="130" r="38" fill="#E4788C"/>
+  <path d="M0 130 C60 122,110 138,160 118 C190 106,210 106,240 120 C280 138,330 122,400 130 L400 200 L0 200 Z" fill="#0B1F26"/>
+  <path d="M150 100 C170 60,210 55,240 78 C232 84,222 82,214 88 C222 92,226 100,222 108 C200 100,178 100,160 112 Z" fill="#0B1F26"/>
+  <ellipse cx="230" cy="140" rx="26" ry="5" fill="none" stroke="#0B1F26" stroke-width="1.5" opacity="0.5"/>
+  <ellipse cx="230" cy="148" rx="38" ry="6" fill="none" stroke="#0B1F26" stroke-width="1.5" opacity="0.3"/>
+</symbol>
+
+<symbol id="scene-kitchen" viewBox="0 0 400 200">
+  <path d="M100 150 L220 150 L210 178 Q160 190 110 178 Z" fill="#0B1F26"/>
+  <path d="M100 150 Q90 150 90 140" stroke="#0B1F26" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M220 150 Q230 150 230 140" stroke="#0B1F26" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M145 138 Q140 122 146 108" stroke="#0B1F26" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M175 138 Q170 122 176 108" stroke="#0B1F26" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M40 165 C40 150,55 140,66 140 C77 140,92 150,92 165 Z" fill="#0B1F26"/>
+  <ellipse cx="66" cy="139" rx="16" ry="5" fill="#7FA65C"/>
+  <circle cx="335" cy="55" r="14" fill="#F2803C"/>
+  <path d="M300 95 C312 105,340 105,352 95 L344 82 L308 82 Z" fill="#0B1F26"/>
+  <rect x="324" y="60" width="3" height="24" fill="#0B1F26"/>
+  <path d="M326 62 L340 82 L326 82 Z" fill="#0B1F26"/>
+</symbol>
+
+<symbol id="scene-outro" viewBox="0 0 400 200">
+  <circle cx="200" cy="90" r="60" fill="#F2803C" opacity="0.18"/>
+  <circle cx="200" cy="90" r="42" fill="#F2803C" opacity="0.35"/>
+  <circle cx="200" cy="90" r="26" fill="#F2803C"/>
+  <path d="M0 165 C60 150,340 150,400 165 L400 200 L0 200 Z" fill="#0B1F26"/>
+  <path d="M0 158 C60 145,340 145,400 158" stroke="#0B1F26" stroke-width="3" fill="none" opacity="0.6"/>
+</symbol>
+
+</defs>
+</svg>
+
+<div class="sky" id="sky"></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="daybadge" id="dayBadge"><span class="dot-accent"></span><span class="badge-text">Zanzibar</span></div>
+
+<div class="dotnav">
+  <button class="dot" data-phase="stonetown" data-target="stonetown-intro" aria-label="Stone Town"></button>
+  <button class="dot" data-phase="jaz" data-target="jaz-intro" aria-label="JAZ Resort"></button>
+  <button class="dot" data-phase="kizimkazi" data-target="kizimkazi-intro" aria-label="Kizimkazi"></button>
+</div>
+
+<main>
+
+  <section class="screen hero">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-dhow"/></svg></div>
+    <div class="content">
+      <div class="eyebrow reveal">A summer trip</div>
+      <h1 class="reveal d1">Zanzibar</h1>
+      <p class="subline reveal d2">Thirteen days, four places, one long exhale.</p>
+      <p class="tag reveal d3" style="margin-top:14px;">16 to 29 August 2026</p>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-badge="Departure">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-night"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Sun 16 Aug, evening</div>
+      <h2 class="title reveal d1">Wheels up</h2>
+      <p class="body-text reveal d2">Frankfurt to Zanzibar, overnight. Try to sleep, you probably won't.</p>
+      <div class="ticket-route reveal d3" style="margin-top:14px;">FRA <span class="mono">&rarr;</span> ZNZ</div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="stonetown" data-badge="Stone Town" id="stonetown-intro">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-stonetown"/></svg></div>
+    <div class="content">
+      <div class="eyebrow reveal">Stone Town</div>
+      <h2 class="title reveal d1">Land, wander, breathe</h2>
+      <p class="tagline reveal d2">17 to 19 August, easing into island time</p>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="stonetown" data-badge="Day 1 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-market"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Mon 17 Aug &middot; Day 1 of 13</div>
+      <h2 class="title reveal d1">Spice streets and a slow start</h2>
+      <p class="switch-text reveal d2">No plan today except wandering the spice market and the coral stone alleys, whatever pace your jetlag sets.</p>
+      <div class="day-switcher reveal d3">
+        <button class="switch-btn active" data-text="No plan today except wandering the spice market and the coral stone alleys, whatever pace your jetlag sets."><svg><use href="#i-market"/></svg><span>Market</span></button>
+        <button class="switch-btn" data-text="Forodhani Gardens at dusk. Grilled seafood, Zanzibar pizza, sugarcane juice off the stalls."><svg><use href="#i-sun"/></svg><span>Sunset</span></button>
+      </div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="stonetown" data-badge="Day 2 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-safari"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Tue 18 Aug &middot; Day 2 of 13</div>
+      <h2 class="title reveal d1">A day among the wild</h2>
+      <p class="switch-text reveal d2">A full day among elephants and open savanna. Saadani or Selous, depending on your operator, worth confirming which.</p>
+      <div class="day-switcher reveal d3">
+        <button class="switch-btn active" data-text="A full day among elephants and open savanna. Saadani or Selous, depending on your operator, worth confirming which."><svg><use href="#i-binoculars"/></svg><span>Safari</span></button>
+        <button class="switch-btn" data-text="A short flight over from Zanzibar in the morning, back in Stone Town by nightfall."><svg><use href="#i-plane"/></svg><span>Transfer</span></button>
+      </div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="stonetown" data-badge="Day 3 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-island"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Wed 19 Aug &middot; Day 3 of 13</div>
+      <h2 class="title reveal d1">Tortoises, and a slow morning</h2>
+      <p class="switch-text reveal d2">Twenty minutes by boat to Changuu. Some of the giant tortoises here are over a century old.</p>
+      <div class="day-switcher reveal d3">
+        <button class="switch-btn active" data-text="Twenty minutes by boat to Changuu. Some of the giant tortoises here are over a century old."><svg><use href="#i-tortoise"/></svg><span>Tortoises</span></button>
+        <button class="switch-btn" data-text="A bit of snorkeling right off the island, then back to Stone Town in time for lunch."><svg><use href="#i-mask"/></svg><span>Reef</span></button>
+      </div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="jaz" data-badge="JAZ Resort" id="jaz-intro">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-lagoon"/></svg></div>
+    <div class="content">
+      <div class="eyebrow reveal">JAZ Resort, East Coast</div>
+      <h2 class="title reveal d1">Turquoise, at your own pace</h2>
+      <p class="tagline reveal d2">20 to 26 August, six nights all inclusive</p>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="jaz" data-badge="Day 4 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-road"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Thu 20 Aug &middot; Day 4 of 13</div>
+      <h2 class="title reveal d1">Sink into the sand</h2>
+      <p class="switch-text reveal d2">Check out of Stone Town, drive to the east coast, check in.</p>
+      <div class="day-switcher reveal d3">
+        <button class="switch-btn active" data-text="Check out of Stone Town, drive to the east coast, check in."><svg><use href="#i-road"/></svg><span>Transfer</span></button>
+        <button class="switch-btn" data-text="Find your spot on the sand and let the all inclusive take over. Nothing else today."><svg><use href="#i-sun"/></svg><span>Beach</span></button>
+      </div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="jaz" data-badge="Day 5 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-lagoon"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Fri 21 Aug &middot; Day 5 of 13</div>
+      <h2 class="title reveal d1">A whole day of nothing</h2>
+      <p class="switch-text reveal d2">First full day. Stay horizontal, right by the water.</p>
+      <div class="day-switcher reveal d3">
+        <button class="switch-btn active" data-text="First full day. Stay horizontal, right by the water."><svg><use href="#i-sun"/></svg><span>Beach</span></button>
+        <button class="switch-btn" data-text="Or by the pool, if the shade's better there. Either way, nothing's on the schedule."><svg><use href="#i-leaf"/></svg><span>Pool</span></button>
+      </div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="jaz" data-badge="Day 6 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-reef"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Sat 22 Aug &middot; Day 6 of 13</div>
+      <h2 class="title reveal d1">Mnemba, underwater</h2>
+      <p class="switch-text reveal d2">Some of the clearest water and best coral around the island.</p>
+      <div class="day-switcher reveal d3">
+        <button class="switch-btn active" data-text="Some of the clearest water and best coral around the island."><svg><use href="#i-mask"/></svg><span>Reef</span></button>
+        <button class="switch-btn" data-text="Half a day by boat out to Mnemba Atoll and back, usually leaving mid morning."><svg><use href="#i-boat"/></svg><span>Boat out</span></button>
+      </div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="jaz" data-badge="Day 7 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-split-relax"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Sun 23 Aug &middot; Day 7 of 13</div>
+      <span class="pick-tag reveal d1">Pick one</span>
+      <h2 class="title reveal d1" style="margin-top:6px;">Spa afternoon, or Jozani Park</h2>
+      <div class="split-row reveal d2">
+        <div class="split-col" data-choice="spa"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Spa</h3><p>A quiet one, right at the resort.</p></div>
+        <div class="split-col" data-choice="jozani"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Jozani</h3><p>Red colobus monkeys, an hour's guided forest walk.</p></div>
+      </div>
+      <span class="tap-hint reveal d3">Tap to mark your pick</span>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="jaz" data-badge="Day 8 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-split-active"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Mon 24 Aug &middot; Day 8 of 13</div>
+      <span class="pick-tag reveal d1">Pick one</span>
+      <h2 class="title reveal d1" style="margin-top:6px;">Spice farm, or a kite lesson</h2>
+      <div class="split-row reveal d2">
+        <div class="split-col" data-choice="spice"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Spice farm</h3><p>Tastings, plus the Kuza swimming cave nearby.</p></div>
+        <div class="split-col" data-choice="kite"><span class="check-badge"><svg><use href="#i-check"/></svg></span><h3>Kite lesson</h3><p>Paje, one of Africa's best kite spots. Afternoons are windiest.</p></div>
+      </div>
+      <span class="tap-hint reveal d3">Tap to mark your pick</span>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="jaz" data-badge="Day 9 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-dhow"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Tue 25 Aug &middot; Day 9 of 13</div>
+      <h2 class="title reveal d1">One last sunset sail</h2>
+      <p class="switch-text reveal d2">A dhow along the coast while the light goes gold.</p>
+      <div class="day-switcher reveal d3">
+        <button class="switch-btn active" data-text="A dhow along the coast while the light goes gold."><svg><use href="#i-boat"/></svg><span>Sail</span></button>
+        <button class="switch-btn" data-text="If it runs late, this is a good night for the sky once the sun's fully down."><svg><use href="#i-sun"/></svg><span>Stars</span></button>
+      </div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="kizimkazi" data-badge="Kizimkazi" id="kizimkazi-intro">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-southcoast"/></svg></div>
+    <div class="content">
+      <div class="eyebrow reveal">Kizimkazi, South Coast</div>
+      <h2 class="title reveal d1">Slow, and nowhere to be</h2>
+      <p class="tagline reveal d2">26 to 29 August, honeymoon pace</p>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="kizimkazi" data-badge="Day 10 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-road"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Wed 26 Aug &middot; Day 10 of 13</div>
+      <h2 class="title reveal d1">South, and slower</h2>
+      <p class="switch-text reveal d2">Check out of JAZ, drive down the coast.</p>
+      <div class="day-switcher reveal d3">
+        <button class="switch-btn active" data-text="Check out of JAZ, drive down the coast."><svg><use href="#i-road"/></svg><span>Transfer</span></button>
+        <button class="switch-btn" data-text="Check in, and the pace drops the moment you're there."><svg><use href="#i-sun"/></svg><span>Arrival</span></button>
+      </div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="kizimkazi" data-badge="Day 11 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-dolphin"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Thu 27 Aug &middot; Day 11 of 13</div>
+      <h2 class="title reveal d1">Dolphins, before breakfast</h2>
+      <p class="switch-text reveal d2">Boats leave around 7 to 8am, look for pods along the coast.</p>
+      <div class="day-switcher reveal d3">
+        <button class="switch-btn active" data-text="Boats leave around 7 to 8am, look for pods along the coast."><svg><use href="#i-dolphin"/></svg><span>Dolphins</span></button>
+        <button class="switch-btn" data-text="Usually tacked on right after the dolphins, back well before breakfast."><svg><use href="#i-mask"/></svg><span>Snorkel</span></button>
+      </div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-phase="kizimkazi" data-badge="Day 12 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-kitchen"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Fri 28 Aug &middot; Day 12 of 13</div>
+      <h2 class="title reveal d1">Cook, then sail into the dark</h2>
+      <p class="switch-text reveal d2">Your cooking class, already booked.</p>
+      <div class="day-switcher reveal d3">
+        <button class="switch-btn active" data-text="Your cooking class, already booked."><svg><use href="#i-pot"/></svg><span>Cooking</span></button>
+        <button class="switch-btn" data-text="Round off the evening with one more sail on the water."><svg><use href="#i-boat"/></svg><span>Sunset sail</span></button>
+      </div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen" data-badge="Day 13 of 13">
+    <div class="scrim"></div>
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-night"/></svg></div>
+    <div class="content">
+      <div class="tag reveal">Sat 29 Aug &middot; Day 13 of 13</div>
+      <h2 class="title reveal d1">Homeward</h2>
+      <p class="body-text reveal d2">7:00am departure. Coffee waits at the airport.</p>
+      <div class="ticket-route reveal d3" style="margin-top:14px;">ZNZ <span class="mono">&rarr;</span> FRA</div>
+    </div>
+    <button class="next-cue"><svg><use href="#i-chevron"/></svg></button>
+  </section>
+
+  <section class="screen">
+    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-outro"/></svg></div>
+    <div class="content">
+      <h2 class="title reveal" style="font-size:clamp(2.4rem, 10vw, 3.2rem);">Have the best trip</h2>
+      <p class="body-text reveal d1">Everything past the safari and the cooking class is yours to shuffle. Karibu, and safe travels.</p>
+      <footer class="note reveal d2">Tap the dots on the right to jump between Stone Town, JAZ, and Kizimkazi any time.</footer>
+    </div>
+  </section>
+
+</main>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 32 32" style="transform:rotate(180deg); color:var(--ink);"><use href="#i-chevron"/></svg></button>
+
+<script>
+  const sky = document.getElementById('sky');
+  const progressFill = document.getElementById('progressFill');
+  const toTop = document.getElementById('toTop');
+  const dots = document.querySelectorAll('.dot');
+  const screens = document.querySelectorAll('.screen');
+  const nextCues = document.querySelectorAll('.next-cue');
+  const badge = document.getElementById('dayBadge');
+  const badgeText = badge.querySelector('.badge-text');
+
+  const accentByPhase = {
+    stonetown: 'var(--orange)',
+    jaz: 'var(--lagoon)',
+    kizimkazi: 'var(--coral)'
+  };
+
+  const stops = [
+    {p:0.00,  top:[8,16,32],   bot:[14,28,46]},
+    {p:0.056, top:[6,12,24],   bot:[10,20,34]},
+    {p:0.111, top:[70,130,180],bot:[200,110,55]},
+    {p:0.167, top:[94,176,224],bot:[240,120,55]},
+    {p:0.278, top:[95,180,215],bot:[180,150,90]},
+    {p:0.333, top:[94,176,224],bot:[50,195,195]},
+    {p:0.50,  top:[90,185,225],bot:[35,190,190]},
+    {p:0.667, top:[110,150,190],bot:[160,140,130]},
+    {p:0.722, top:[120,140,175],bot:[224,118,138]},
+    {p:0.833, top:[140,160,190],bot:[235,140,110]},
+    {p:0.889, top:[60,60,90],  bot:[180,90,100]},
+    {p:0.944, top:[8,16,30],   bot:[14,28,44]},
+    {p:1.00,  top:[70,95,120], bot:[240,150,95]}
+  ];
+
+  function lerp(a,b,t){ return a + (b-a)*t; }
+
+  function colorAt(p){
+    p = Math.max(0, Math.min(1, p));
+    let s0 = stops[0], s1 = stops[stops.length-1];
+    for(let k=0; k<stops.length-1; k++){
+      if(p >= stops[k].p && p <= stops[k+1].p){ s0 = stops[k]; s1 = stops[k+1]; break; }
+    }
+    const span = (s1.p - s0.p) || 1;
+    const t = (p - s0.p) / span;
+    const top = s0.top.map((v,i)=>Math.round(lerp(v, s1.top[i], t)));
+    const bot = s0.bot.map((v,i)=>Math.round(lerp(v, s1.bot[i], t)));
+    return {top, bot};
+  }
+
+  let ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(()=>{
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+      const {top, bot} = colorAt(progress);
+      sky.style.setProperty('--sky-top', 'rgb(' + top.join(',') + ')');
+      sky.style.setProperty('--sky-bottom', 'rgb(' + bot.join(',') + ')');
+      progressFill.style.width = (progress*100) + '%';
+      toTop.classList.toggle('visible', window.scrollY > window.innerHeight * 0.6);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); } });
+  }, {threshold:0.32});
+  screens.forEach(s=>revealObserver.observe(s));
+
+  const trackObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const label = e.target.dataset.badge;
+      const phase = e.target.dataset.phase;
+      if(label){
+        badgeText.textContent = label;
+        badge.classList.add('visible');
+      } else {
+        badge.classList.remove('visible');
+      }
+      if(phase){
+        dots.forEach(d=>d.classList.toggle('active', d.dataset.phase === phase));
+        badge.style.setProperty('--badge-accent', accentByPhase[phase] || 'var(--cream)');
+      }
+    });
+  }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
+  screens.forEach(s=>trackObserver.observe(s));
+
+  dots.forEach(dot=>{
+    dot.addEventListener('click', ()=>{
+      const target = document.getElementById(dot.dataset.target);
+      if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  nextCues.forEach(cue=>{
+    cue.addEventListener('click', ()=>{
+      window.scrollBy({top: window.innerHeight, behavior:'smooth'});
+    });
+  });
+
+  toTop.addEventListener('click', ()=>{ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  document.querySelectorAll('.day-switcher').forEach(group=>{
+    const buttons = group.querySelectorAll('.switch-btn');
+    const textEl = group.parentElement.querySelector('.switch-text');
+    buttons.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(btn.classList.contains('active')) return;
+        buttons.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        if(textEl){
+          textEl.style.opacity = '0';
+          setTimeout(()=>{ textEl.textContent = btn.dataset.text; textEl.style.opacity = '1'; }, 180);
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll('.split-col').forEach(col=>{
+    col.addEventListener('click', ()=>{ col.classList.toggle('chosen'); });
+  });
+</script>
+
+</body>
+</html>
