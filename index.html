@@ -897,10 +897,52 @@
   }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
   screens.forEach(s=>trackObserver.observe(s));
 
+  function getCurrentScreenIndex(){
+    const midpoint = window.scrollY + window.innerHeight * 0.5;
+    let bestIndex = 0;
+    let bestDistance = Infinity;
+    screens.forEach((screen, index)=>{
+      const center = screen.offsetTop + screen.offsetHeight * 0.5;
+      const distance = Math.abs(center - midpoint);
+      if(distance < bestDistance){
+        bestDistance = distance;
+        bestIndex = index;
+      }
+    });
+    return bestIndex;
+  }
+
+  let navLocked = false;
+  function unlockNavSoon(delay = reduceMotion ? 140 : 700){
+    window.setTimeout(()=>{ navLocked = false; }, delay);
+  }
+
+  function goToScreen(index, behavior = reduceMotion ? 'auto' : 'smooth'){
+    const clamped = Math.max(0, Math.min(index, screens.length - 1));
+    const target = screens[clamped];
+    if(!target) return;
+    navLocked = true;
+    window.scrollTo({top: target.offsetTop, behavior});
+    if(behavior === 'auto') navLocked = false;
+    else unlockNavSoon();
+  }
+
+  function goToAdjacentScreen(direction){
+    if(navLocked || choiceSheet.classList.contains('open')) return false;
+    const currentIndex = getCurrentScreenIndex();
+    const nextIndex = currentIndex + direction;
+    if(nextIndex < 0 || nextIndex >= screens.length) return false;
+    goToScreen(nextIndex);
+    return true;
+  }
+
   dots.forEach(dot=>{
     dot.addEventListener('click', ()=>{
       const target = document.getElementById(dot.dataset.target);
-      if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      if(target){
+        const index = screens.indexOf(target);
+        if(index >= 0) goToScreen(index);
+      }
     });
   });
 
@@ -912,11 +954,11 @@
         if(screen.dataset.defaultScene) setScene(screen, screen.dataset.defaultScene);
         return;
       }
-      window.scrollBy({top: window.innerHeight, behavior:'smooth'});
+      goToAdjacentScreen(1);
     });
   });
 
-  toTop.addEventListener('click', ()=>{ window.scrollTo({top:0, behavior:'smooth'}); });
+  toTop.addEventListener('click', ()=>{ goToScreen(0); });
 
   function setScene(screen, sceneId){
     if(!sceneId) return;
@@ -992,6 +1034,71 @@
   document.addEventListener('keydown', (e)=>{
     if(e.key === 'Escape' && choiceSheet.classList.contains('open')) closeSheet();
   });
+
+  let wheelAccum = 0;
+  let wheelResetTimer = null;
+  document.addEventListener('wheel', (e)=>{
+    if(choiceSheet.classList.contains('open')){
+      e.preventDefault();
+      return;
+    }
+    const activeTrack = document.querySelector('.screen.has-track.track-left, .screen.has-track.track-right');
+    if(activeTrack && Math.abs(e.deltaX) > Math.abs(e.deltaY)){
+      return;
+    }
+    e.preventDefault();
+    if(navLocked) return;
+    wheelAccum += e.deltaY;
+    if(wheelResetTimer) clearTimeout(wheelResetTimer);
+    wheelResetTimer = window.setTimeout(()=>{ wheelAccum = 0; }, 180);
+    if(Math.abs(wheelAccum) < 90) return;
+    const direction = wheelAccum > 0 ? 1 : -1;
+    wheelAccum = 0;
+    goToAdjacentScreen(direction);
+  }, {passive:false});
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchIntent = null;
+  let touchStartIndex = 0;
+  document.addEventListener('touchstart', (e)=>{
+    const touch = e.changedTouches[0];
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+    touchIntent = null;
+    touchStartIndex = getCurrentScreenIndex();
+  }, {passive:true});
+
+  document.addEventListener('touchmove', (e)=>{
+    if(choiceSheet.classList.contains('open')){
+      e.preventDefault();
+      return;
+    }
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - touchStartX;
+    const dy = touch.clientY - touchStartY;
+    if(touchIntent == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)){
+      touchIntent = Math.abs(dy) > Math.abs(dx) ? 'vertical' : 'horizontal';
+    }
+    if(touchIntent === 'vertical') e.preventDefault();
+  }, {passive:false});
+
+  document.addEventListener('touchend', (e)=>{
+    if(choiceSheet.classList.contains('open')){
+      touchIntent = null;
+      return;
+    }
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - touchStartX;
+    const dy = touch.clientY - touchStartY;
+    if(touchIntent === 'vertical' && Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx)){
+      goToAdjacentScreen(dy > 0 ? -1 : 1);
+    } else if(touchIntent === 'vertical'){
+      // Not enough swipe -> snap back to the section you started on.
+      goToScreen(touchStartIndex, 'auto');
+    }
+    touchIntent = null;
+  }, {passive:true});
 
   document.querySelectorAll('.screen.has-pick').forEach(screen=>{
     const cols = screen.querySelectorAll('.split-col');
