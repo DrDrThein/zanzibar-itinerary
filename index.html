@@ -20,11 +20,11 @@
     --sky-bottom:#122E37;
   }
   *{box-sizing:border-box;}
-  html{scroll-snap-type:y mandatory; scroll-behavior:smooth;}
+  html{scroll-snap-type:y mandatory; overscroll-behavior-y:none;}
   body{
     margin:0; background:var(--ink); color:var(--cream);
     font-family:'Karla', sans-serif; font-size:1.05rem; -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    overflow-x:hidden; overscroll-behavior-y:none;
   }
   h1,h2{font-family:'Fraunces', serif; font-weight:600; margin:0;}
   p{margin:0;}
@@ -897,7 +897,7 @@
   }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
   screens.forEach(s=>trackObserver.observe(s));
 
-  function getCurrentScreenIndex(){
+  function getNearestScreenIndex(){
     const midpoint = window.scrollY + window.innerHeight * 0.5;
     let bestIndex = 0;
     let bestDistance = Infinity;
@@ -912,36 +912,63 @@
     return bestIndex;
   }
 
-  let navLocked = false;
-  function unlockNavSoon(delay = reduceMotion ? 140 : 700){
-    window.setTimeout(()=>{ navLocked = false; }, delay);
-  }
+  let activeIndex = 0;
+  let lastNavAt = 0;
+  const SWIPE_THRESHOLD = 36;
+  const WHEEL_THRESHOLD = 28;
+  const NAV_COOLDOWN = 220;
 
-  function goToScreen(index, behavior = reduceMotion ? 'auto' : 'smooth'){
+  function pinToIndex(index, behavior = 'auto'){
     const clamped = Math.max(0, Math.min(index, screens.length - 1));
-    const target = screens[clamped];
-    if(!target) return;
-    navLocked = true;
-    window.scrollTo({top: target.offsetTop, behavior});
-    if(behavior === 'auto') navLocked = false;
-    else unlockNavSoon();
+    activeIndex = clamped;
+    window.scrollTo({top: screens[clamped].offsetTop, behavior});
+    return clamped;
   }
 
-  function goToAdjacentScreen(direction){
-    if(navLocked || choiceSheet.classList.contains('open')) return false;
-    const currentIndex = getCurrentScreenIndex();
-    const nextIndex = currentIndex + direction;
+  function goToScreen(index, behavior = reduceMotion ? 'auto' : 'smooth', {force = false} = {}){
+    if(force) lastNavAt = 0;
+    return pinToIndex(index, reduceMotion ? 'auto' : behavior);
+  }
+
+  function canNavigate(){
+    return !choiceSheet.classList.contains('open');
+  }
+
+  function goToAdjacentFrom(startIndex, direction, {force = false} = {}){
+    if(!canNavigate()) return false;
+    const now = Date.now();
+    if(!force && now - lastNavAt < NAV_COOLDOWN) return false;
+    const nextIndex = startIndex + direction;
     if(nextIndex < 0 || nextIndex >= screens.length) return false;
+    lastNavAt = now;
     goToScreen(nextIndex);
     return true;
   }
+
+  function goToAdjacentScreen(direction, opts){
+    return goToAdjacentFrom(activeIndex, direction, opts);
+  }
+
+  function settleScroll(){
+    activeIndex = getNearestScreenIndex();
+    pinToIndex(activeIndex, 'auto');
+  }
+
+  activeIndex = getNearestScreenIndex();
+  let scrollSettleTimer;
+  window.addEventListener('scroll', ()=>{
+    clearTimeout(scrollSettleTimer);
+    scrollSettleTimer = window.setTimeout(()=>{
+      activeIndex = getNearestScreenIndex();
+    }, 80);
+  }, {passive:true});
 
   dots.forEach(dot=>{
     dot.addEventListener('click', ()=>{
       const target = document.getElementById(dot.dataset.target);
       if(target){
         const index = screens.indexOf(target);
-        if(index >= 0) goToScreen(index);
+        if(index >= 0) goToScreen(index, reduceMotion ? 'auto' : 'smooth', {force:true});
       }
     });
   });
@@ -954,11 +981,11 @@
         if(screen.dataset.defaultScene) setScene(screen, screen.dataset.defaultScene);
         return;
       }
-      goToAdjacentScreen(1);
+      goToAdjacentScreen(1, {force:true});
     });
   });
 
-  toTop.addEventListener('click', ()=>{ goToScreen(0); });
+  toTop.addEventListener('click', ()=>{ goToScreen(0, reduceMotion ? 'auto' : 'smooth', {force:true}); });
 
   function setScene(screen, sceneId){
     if(!sceneId) return;
@@ -1037,6 +1064,7 @@
 
   let wheelAccum = 0;
   let wheelResetTimer = null;
+  let wheelGestureIndex = activeIndex;
   document.addEventListener('wheel', (e)=>{
     if(choiceSheet.classList.contains('open')){
       e.preventDefault();
@@ -1047,26 +1075,29 @@
       return;
     }
     e.preventDefault();
-    if(navLocked) return;
+    if(wheelAccum === 0) wheelGestureIndex = activeIndex;
     wheelAccum += e.deltaY;
     if(wheelResetTimer) clearTimeout(wheelResetTimer);
-    wheelResetTimer = window.setTimeout(()=>{ wheelAccum = 0; }, 180);
-    if(Math.abs(wheelAccum) < 90) return;
+    wheelResetTimer = window.setTimeout(()=>{ wheelAccum = 0; }, 140);
+    if(Math.abs(wheelAccum) < WHEEL_THRESHOLD) return;
     const direction = wheelAccum > 0 ? 1 : -1;
     wheelAccum = 0;
-    goToAdjacentScreen(direction);
+    if(!goToAdjacentFrom(wheelGestureIndex, direction)){
+      settleScroll();
+    }
   }, {passive:false});
 
   let touchStartX = 0;
   let touchStartY = 0;
   let touchIntent = null;
-  let touchStartIndex = 0;
+  let touchGestureIndex = 0;
   document.addEventListener('touchstart', (e)=>{
     const touch = e.changedTouches[0];
     touchStartX = touch.clientX;
     touchStartY = touch.clientY;
     touchIntent = null;
-    touchStartIndex = getCurrentScreenIndex();
+    touchGestureIndex = activeIndex;
+    pinToIndex(activeIndex, 'auto');
   }, {passive:true});
 
   document.addEventListener('touchmove', (e)=>{
@@ -1077,7 +1108,7 @@
     const touch = e.changedTouches[0];
     const dx = touch.clientX - touchStartX;
     const dy = touch.clientY - touchStartY;
-    if(touchIntent == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)){
+    if(touchIntent == null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)){
       touchIntent = Math.abs(dy) > Math.abs(dx) ? 'vertical' : 'horizontal';
     }
     if(touchIntent === 'vertical') e.preventDefault();
@@ -1091,11 +1122,15 @@
     const touch = e.changedTouches[0];
     const dx = touch.clientX - touchStartX;
     const dy = touch.clientY - touchStartY;
-    if(touchIntent === 'vertical' && Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx)){
-      goToAdjacentScreen(dy > 0 ? -1 : 1);
-    } else if(touchIntent === 'vertical'){
-      // Not enough swipe -> snap back to the section you started on.
-      goToScreen(touchStartIndex, 'auto');
+    if(touchIntent === 'vertical'){
+      if(Math.abs(dy) >= SWIPE_THRESHOLD && Math.abs(dy) > Math.abs(dx)){
+        const direction = dy > 0 ? -1 : 1;
+        if(!goToAdjacentFrom(touchGestureIndex, direction)){
+          pinToIndex(touchGestureIndex, 'auto');
+        }
+      } else {
+        pinToIndex(touchGestureIndex, 'auto');
+      }
     }
     touchIntent = null;
   }, {passive:true});
