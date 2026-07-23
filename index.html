@@ -94,7 +94,7 @@
   .screen[data-phase="kizimkazi"] .eyebrow{color:#FFD0D9;}
   h2.title{font-size:clamp(2.35rem, 9.5vw, 3.15rem); line-height:1.05; margin-top:8px; letter-spacing:-0.01em;
     color:#FFFFFF; text-shadow:0 2px 14px rgba(4,10,13,0.55), 0 1px 2px rgba(4,10,13,0.4);}
-  .hero h1{font-size:clamp(3.6rem, 19vw, 5.5rem); line-height:0.94; letter-spacing:-0.02em; margin-top:10px;
+  .hero h1{font-size:clamp(3.6rem, 19vw, 5.5rem); line-height:0.94; letter-spacing:-0.02em; margin-top:14px;
     background:linear-gradient(120deg, #FFFFFF 40%, #7EEAEA);
     -webkit-background-clip:text; background-clip:text; color:transparent;}
   .subline{font-family:'Fraunces', serif; font-style:italic; font-weight:500; font-size:1.18rem; margin-top:12px;
@@ -210,6 +210,72 @@
   .reveal.d3{transition-delay:0.36s;}
   .screen.in-view .reveal{opacity:1; transform:translateY(0);}
 
+  /* Hero — ink route FRA→ZNZ draws first, then brand locks */
+  .ink-route{position:relative; width:min(100%, 340px); margin:4px 0 2px; opacity:0;}
+  .hero.in-view .ink-route{opacity:1; transition:opacity 0.35s ease;}
+  .ink-route-svg{display:block; width:100%; height:auto; overflow:visible;}
+  .ink-route-ghost{
+    fill:none; stroke:rgba(245,239,226,0.18); stroke-width:1.5;
+    stroke-linecap:round; stroke-dasharray:3 7;}
+  .ink-route-path{
+    fill:none; stroke:#F7F2E8; stroke-width:2.2; stroke-linecap:round;
+    stroke-dasharray:1; stroke-dashoffset:1;
+    filter:drop-shadow(0 0 10px rgba(126,234,234,0.35));}
+  .hero.in-view .ink-route-path{
+    animation:inkDraw 2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;}
+  @keyframes inkDraw{to{stroke-dashoffset:0;}}
+  .ink-route-dot{fill:#F7F2E8; opacity:0; transform-box:fill-box; transform-origin:center;}
+  .hero.in-view .ink-route-dot-start{
+    animation:inkDotIn 0.35s ease 0.15s forwards;}
+  .hero.in-view .ink-route-dot-end{
+    animation:inkDotIn 0.4s cubic-bezier(0.2, 0.9, 0.2, 1.4) 2.05s forwards;}
+  @keyframes inkDotIn{from{opacity:0; transform:scale(0.4);} to{opacity:1; transform:scale(1);}}
+  .ink-route-traveler{fill:#7EEAEA; opacity:0;}
+  .hero.in-view .ink-route-traveler{animation:inkTravelerFade 2s ease 0.2s forwards;}
+  @keyframes inkTravelerFade{
+    0%{opacity:0;}
+    8%{opacity:1;}
+    88%{opacity:1;}
+    100%{opacity:0;}
+  }
+  .ink-route-labels{
+    display:flex; justify-content:space-between; margin-top:2px;
+    font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.14em;
+    text-transform:uppercase; color:#FFFFFF;}
+  .ink-from,.ink-to{opacity:0;}
+  .hero.in-view .ink-from{animation:inkLabelIn 0.4s ease 0.1s forwards;}
+  .hero.in-view .ink-to{animation:inkLabelIn 0.45s ease 2.05s forwards; color:#7EEAEA;}
+  @keyframes inkLabelIn{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  .hero .scene{
+    height:42vh; opacity:0; transform:translateY(16px);
+    transition:opacity 0.9s ease 2.1s, transform 1s cubic-bezier(0.4, 0, 0.2, 1) 2.1s;}
+  .hero.in-view .scene{opacity:1; transform:translateY(0);}
+  .hero-scene-breath{width:100%; height:100%; transform-origin:50% 100%;}
+  .hero.in-view .hero-scene-breath{animation:heroBreath 7s ease-in-out 3s infinite;}
+  @keyframes heroBreath{
+    0%,100%{transform:translateY(0) scale(1);}
+    50%{transform:translateY(-6px) scale(1.025);}
+  }
+
+  .hero .eyebrow.reveal{opacity:0; transform:none; transition:none;}
+  .hero .reveal{opacity:0; transform:none; transition:none;}
+  .hero h1.reveal{
+    clip-path:inset(0 100% 0 0); opacity:1; filter:none;
+    transition:clip-path 0.85s cubic-bezier(0.4, 0, 0.2, 1) 2.15s;}
+  .hero.in-view h1.reveal{clip-path:inset(0 0 0 0);}
+  .hero .subline.reveal{
+    opacity:0; transform:translateY(10px);
+    transition:opacity 0.55s ease 2.85s, transform 0.55s ease 2.85s;}
+  .hero.in-view .subline.reveal{opacity:1; transform:translateY(0);}
+  .hero .tag.reveal{
+    opacity:0; transform:translateY(8px);
+    transition:opacity 0.5s ease 3.1s, transform 0.5s ease 3.1s;}
+  .hero.in-view .tag.reveal{opacity:1; transform:translateY(0);}
+  .hero .next-cue{
+    opacity:0; transition:opacity 0.6s ease 3.35s;}
+  .hero.in-view .next-cue{opacity:0.9;}
+
   .ticket-route{font-family:'Space Mono', monospace; font-weight:700; font-size:1.55rem; letter-spacing:0.02em; color:var(--cream);}
 
   footer.note{position:relative; z-index:2; max-width:440px; font-size:0.98rem; color:#FFFFFF; line-height:1.55; margin-top:22px;
@@ -218,8 +284,17 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-snap-type:none; scroll-behavior:auto;}
     .scene, .reveal, .next-cue svg, .dot, .to-top, .switch-btn, .split-col, .daybadge,
-    .day-track, .choice-sheet-backdrop, .choice-sheet-panel, .scene-use{transition:none; animation:none;}
-    .screen .scene, .screen .reveal{opacity:1; transform:none;}
+    .day-track, .choice-sheet-backdrop, .choice-sheet-panel, .scene-use,
+    .hero-scene-breath, .hero .next-cue, .ink-route, .ink-route-path, .ink-route-dot,
+    .ink-route-traveler, .ink-from, .ink-to{transition:none; animation:none !important;}
+    .screen .scene, .screen .reveal{opacity:1; transform:none; filter:none; clip-path:none;}
+    .hero .scene{opacity:1; transform:none;}
+    .hero .next-cue, .hero.in-view .next-cue{opacity:0.9;}
+    .hero.in-view .hero-scene-breath{animation:none; transform:none;}
+    .ink-route, .ink-from, .ink-to, .ink-route-dot{opacity:1; transform:none;}
+    .ink-route-path{stroke-dashoffset:0;}
+    .ink-route-traveler{opacity:0;}
+    .hero h1.reveal, .hero.in-view h1.reveal{clip-path:none; opacity:1;}
     .screen.track-left .day-track{transform:translateX(0);}
     .screen.track-right .day-track{transform:translateX(-66.666667%);}
     .screen.has-track:not(.track-left):not(.track-right) .day-track{transform:translateX(-33.333333%);}
@@ -440,9 +515,34 @@
 
   <section class="screen hero">
     <div class="scrim"></div>
-    <div class="scene"><svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-dhow"/></svg></div>
+    <div class="scene hero-scene">
+      <div class="hero-scene-breath">
+        <svg class="scene-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><use href="#scene-dhow"/></svg>
+      </div>
+    </div>
     <div class="content">
-      <div class="eyebrow reveal">Eine Sommerreise</div>
+      <div class="ink-route" aria-hidden="true">
+        <svg class="ink-route-svg" viewBox="0 0 320 72" fill="none">
+          <path class="ink-route-ghost" d="M 18 58 C 70 18, 160 10, 230 34 S 285 62, 302 52"/>
+          <path class="ink-route-path" pathLength="1" d="M 18 58 C 70 18, 160 10, 230 34 S 285 62, 302 52"/>
+          <circle class="ink-route-dot ink-route-dot-start" cx="18" cy="58" r="4.5"/>
+          <circle class="ink-route-dot ink-route-dot-end" cx="302" cy="52" r="4.5"/>
+          <circle class="ink-route-traveler" r="3.5" cx="18" cy="58">
+            <animateMotion
+              begin="indefinite"
+              dur="2s"
+              fill="freeze"
+              path="M 0 0 C 52 -40, 142 -48, 212 -24 S 267 4, 284 -6"
+              calcMode="spline"
+              keyTimes="0;1"
+              keySplines="0.4 0 0.2 1"/>
+          </circle>
+        </svg>
+        <div class="ink-route-labels">
+          <span class="ink-from">FRA</span>
+          <span class="ink-to">ZNZ</span>
+        </div>
+      </div>
       <h1 class="reveal d1">Sansibar</h1>
       <p class="subline reveal d2">Dreizehn Tage, vier Orte, ein langes Ausatmen.</p>
       <p class="tag reveal d3" style="margin-top:14px;">16. bis 29. August 2026</p>
@@ -874,7 +974,17 @@
   onScroll();
 
   const revealObserver = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); } });
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in-view');
+      if(!reduceMotion && e.target.classList.contains('hero')){
+        const motion = e.target.querySelector('.ink-route-traveler animateMotion');
+        if(motion && !e.target.dataset.inkStarted){
+          e.target.dataset.inkStarted = '1';
+          try{ motion.beginElement(); }catch(_){}
+        }
+      }
+    });
   }, {threshold:0.32});
   screens.forEach(s=>revealObserver.observe(s));
 
